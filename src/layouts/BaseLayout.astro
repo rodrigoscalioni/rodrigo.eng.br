@@ -1,0 +1,22 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+const { title = 'O mundo, em dados.', description = 'Investigações independentes e visualizações interativas a partir de dados públicos.', demo = false } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title} — rodrigo.eng.br</title>
+<meta name="description" content={description} />
+{demo && <meta name="robots" content="noindex" />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<Header />
+<slot />
+<Footer />
+</body>
+</html>

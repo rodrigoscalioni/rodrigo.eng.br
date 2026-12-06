@@ -1,0 +1,49 @@
+---
+import { faixas, dados } from '../data/demografia-demo.js';
+const { destaque = false } = Astro.props;
+const centro = destaque ? 240 : 300;
+const escala = destaque ? 14 : 18;
+const corH = destaque ? '#78a9f5' : '#163b6d';
+const corM = destaque ? '#e6b17b' : '#cc8d50';
+const texto = destaque ? '#e0eafb' : '#53647d';
+const anos = [1980, 2022, 2050];
+---
+<div data-piramide>
+{!destaque && <div class="filters" role="group" aria-label="Ano da demonstração">
+{anos.map(ano => <button type="button" class:list={['yearbtn', {active:ano===2022}]} data-year={ano} aria-pressed={String(ano===2022)}>{ano}</button>)}
+</div>}
+<svg viewBox={destaque ? '0 0 480 310' : '0 0 600 340'} role="img" aria-label="Pirâmide etária ilustrativa com valores fictícios">
+<text x={centro/2} y="20" fill={texto} font-size="11" text-anchor="middle">HOMENS</text>
+<text x={centro*1.5} y="20" fill={texto} font-size="11" text-anchor="middle">MULHERES</text>
+{[-10,-5,5,10].map(v => <line x1={centro+(v<0?-23:23)+v*escala} x2={centro+(v<0?-23:23)+v*escala} y1="32" y2={destaque?274:300} stroke={texto} opacity=".2" stroke-dasharray="3 4" />)}
+{(destaque ? [2022] : anos).map(ano => <g data-layer={ano} style={ano===2022 ? '' : 'display:none'}>
+{faixas.map((faixa,i) => {
+const y=38+i*(destaque?25:29);
+const h=destaque?17:21;
+const w1=dados[ano][0][i]*escala;
+const w2=dados[ano][1][i]*escala;
+return <g><rect x={centro-23-w1} y={y} width={w1} height={h} rx="2" fill={corH}><title>{faixa}: {dados[ano][0][i]}% (simulado)</title></rect><rect x={centro+23} y={y} width={w2} height={h} rx="2" fill={corM}><title>{faixa}: {dados[ano][1][i]}% (simulado)</title></rect><text x={centro} y={y+h*.72} text-anchor="middle" font-size="10" fill={texto}>{faixa}</text></g>;
+})}
+</g>)}
+{[-10,-5,0,5,10].map(v => <text x={centro+(v===0?0:v<0?-23:23)+v*escala} y={destaque?291:321} text-anchor="middle" font-size="10" fill={texto}>{Math.abs(v)}%</text>)}
+</svg>
+{!destaque && <p class="chartcaption" data-caption aria-live="polite">Ano ilustrativo: 2022. Valores simulados.</p>}
+</div>
+<script>
+  document.querySelectorAll('[data-piramide]').forEach(grafico => {
+    grafico.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(botao => {
+      botao.addEventListener('click', () => {
+        const ano = botao.dataset.year;
+        grafico.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(item => {
+          item.classList.toggle('active', item === botao);
+          item.setAttribute('aria-pressed', String(item === botao));
+        });
+        grafico.querySelectorAll<SVGGElement>('[data-layer]').forEach(item => {
+          item.style.display = item.dataset.layer === ano ? '' : 'none';
+        });
+        const legenda = grafico.querySelector('[data-caption]');
+        if (legenda) legenda.textContent = 'Ano ilustrativo: ' + ano + '. Valores simulados.';
+      });
+    });
+  });
+</script>

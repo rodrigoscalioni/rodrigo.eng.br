@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PiramideEtaria from '../../components/PiramideEtaria.astro';
+---
+<BaseLayout title="O Brasil está envelhecendo — demonstração" demo={true} description="Protótipo de uma narrativa demográfica. Dados fictícios.">
+<main class="article"><a href="/" class="arrow">← Voltar ao início</a><div class="mono kicker" style="margin-top:28px">01 / Demografia · demonstração</div>
+<h1>O Brasil está envelhecendo.</h1><p class="lead">Como a estrutura etária de um país pode se transformar ao longo das décadas? Explore uma proposta de narrativa visual interativa.</p>
+<div class="notice"><strong>Protótipo, não pesquisa publicada.</strong> Os números neste gráfico são simulados para testar a experiência de navegação. Não representam estimativas ou projeções do IBGE.</div>
+<h2>Uma população em transformação</h2><p>A pirâmide etária é uma maneira de observar a distribuição da população por idade e sexo. A proposta deste estudo é investigar como essa composição mudou no Brasil e quais perguntas ela levanta sobre o futuro.</p>
+<div class="chartbox"><h3>Explore a pirâmide etária</h3><p>Selecione um ano ilustrativo para observar a mudança de formato.</p><PiramideEtaria /></div>
+<h2>O que a investigação procuraria responder</h2><ul><li>Como mudou a participação de cada faixa etária?</li><li>Quais são as diferenças entre as regiões brasileiras?</li><li>O que as projeções oficiais indicam para as próximas décadas?</li></ul>
+<h2>Metodologia e fontes</h2><p>Na publicação definitiva, esta seção documentará a coleta, o tratamento dos dados, os cálculos e as limitações. Fonte candidata: <a class="source" href="https://sidra.ibge.gov.br/" target="_blank" rel="noopener noreferrer">IBGE — SIDRA</a>. Nenhum dado oficial foi coletado nesta demonstração.</p></main></BaseLayout>

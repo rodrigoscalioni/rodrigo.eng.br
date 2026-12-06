@@ -1,0 +1,29 @@
+---
+import { ideias } from '../data/catalogo.js';
+const filtros = [{id:'todos',label:'Todos'},{id:'economia',label:'Economia'},{id:'sociedade',label:'Sociedade'},{id:'mobilidade',label:'Mobilidade'}];
+---
+<section class="section" id="explorar">
+<div class="sectionhead"><div><div class="mono kicker">O catálogo</div><h2>Próximas investigações</h2></div>
+<div class="filters" role="group" aria-label="Filtrar temas">
+{filtros.map(f => <button type="button" class:list={['filter',{active:f.id==='todos'}]} data-filter={f.id} aria-pressed={String(f.id==='todos')}>{f.label}</button>)}
+</div></div>
+<div class="grid">
+{ideias.map(ideia => <article class="story" data-topic={ideia.tema}>
+<div class:list={['thumb',ideia.tema]}>
+{ideia.tema==='economia' ? <svg viewBox="0 0 340 184" role="img" aria-label="Ilustração abstrata de série temporal"><g stroke="#9baecb" opacity=".55" stroke-dasharray="3 5"><path d="M25 40H315 M25 80H315 M25 120H315 M25 160H315"/></g><path d="M25 147 L65 138 105 110 145 119 185 82 225 88 265 45 315 29 L315 160H25Z" fill="#163b6d" opacity=".10"/><path d="M25 147 L65 138 105 110 145 119 185 82 225 88 265 45 315 29" fill="none" stroke="#2f6fed" stroke-width="3"/><circle cx="315" cy="29" r="5" fill="#2f6fed"/><path d="M25 151L65 145 105 142 145 137 185 130 225 117 265 112 315 100" stroke="#bd783b" stroke-width="2" fill="none"/></svg> :
+ideia.tema==='mobilidade' ? <svg viewBox="0 0 340 184" role="img" aria-label="Ilustração abstrata de conexões entre cidades"><g fill="none" stroke="#163b6d" opacity=".65"><path d="M170 110Q90 -4 48 60M170 110Q220 -12 284 38M170 110Q280 75 300 144M170 110Q120 166 42 133M170 110Q110 29 123 33M170 110Q251 139 230 166" stroke-width="1.4"/><circle cx="170" cy="110" r="25" opacity=".35"/><circle cx="170" cy="110" r="42" opacity=".2"/></g><g fill="#163b6d">{[[170,110],[48,60],[284,38],[300,144],[42,133],[123,33],[230,166]].map(([x,y],i)=><circle cx={x} cy={y} r={i===0?8:4}/>)}</g></svg> :
+<svg viewBox="0 0 340 184" role="img" aria-label="Ilustração abstrata de matriz de dados">{Array.from({length:90},(_,i)=><circle cx={37+(i%15)*19} cy={33+Math.floor(i/15)*23} r="5.5" fill={i%7===0?'#b96f39':i%5===0?'#163b6d':'#b99c7c'} opacity={i%3===0?.6:.9}/>)}</svg>}
+</div><div class="meta">{ideia.categoria} <span class="soon">· Ideia em estudo</span></div><h3>{ideia.titulo}</h3><p>{ideia.resumo}</p></article>)}
+</div></section>
+<script>
+const filtros = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+filtros.forEach(botao => botao.addEventListener('click', () => {
+  filtros.forEach(item => {
+    item.classList.toggle('active', item === botao);
+    item.setAttribute('aria-pressed', String(item === botao));
+  });
+  document.querySelectorAll<HTMLElement>('[data-topic]').forEach(item => {
+    item.hidden = botao.dataset.filter !== 'todos' && item.dataset.topic !== botao.dataset.filter;
+  });
+}));
+</script>

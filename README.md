@@ -1,2 +1,44 @@
 # rodrigo.eng.br
+
 Laboratório pessoal de dados. Análises independentes, narrativas e visualizações interativas a partir de dados públicos.
+
+**O mundo, em dados.**
+
+## Desenvolvimento local
+
+Requisitos: Node.js 22.12+ e npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Para gerar e visualizar a versão estática:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Arquitetura multirrepositório
+
+Este repositório contém exclusivamente a plataforma de publicação: páginas, identidade visual, catálogo e componentes. Cada investigação terá um repositório próprio, com prefixo `analise-`, responsável pela coleta, tratamento, análise, testes e metodologia. Apenas os resultados necessários à experiência web serão integrados aqui.
+
+Consulte [o padrão de integração](docs/publicacoes.md).
+
+## Estrutura
+
+- `src/layouts/`: estrutura HTML compartilhada.
+- `src/components/`: componentes reutilizáveis.
+- `src/pages/`: páginas e rotas.
+- `src/data/`: catálogo e dados demonstrativos.
+- `src/styles/`: identidade visual.
+- `public/`: recursos públicos estáticos.
+
+## Estado atual
+
+Versão 0.3: migração do protótipo visual 0.2 para Astro. As visualizações demográficas são fictícias e identificadas como demonstrações; as outras ideias ainda não são publicações. A hospedagem, DNS e HTTPS serão configurados depois da validação. O primeiro build bem-sucedido deverá ser seguido da inclusão do package-lock.json para instalações reproduzíveis.
+
+## Licenciamento
+
+O código-fonte é licenciado sob MIT (ver LICENSE). Textos, artigos, infográficos autorais e identidade visual não são abrangidos pela autorização MIT, salvo indicação expressa em contrário. Dados e materiais de terceiros seguem as respectivas licenças originais.
