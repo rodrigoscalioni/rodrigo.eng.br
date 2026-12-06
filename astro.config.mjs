@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
-
-// O site definitivo será servido na raiz do domínio próprio.
 export default defineConfig({
-  site: 'https://rodrigo.eng.br',
+  site: process.env.PAGES_ORIGIN || 'https://rodrigo.eng.br',
+  base: process.env.PAGES_BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'always',
 });

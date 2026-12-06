@@ -43,6 +43,10 @@ Versão 0.4: biblioteca visual inicial e página de laboratório, sobre a migra�
 
 Consulte [o catálogo de componentes](docs/componentes.md) e, no ambiente local, acesse `/laboratorio/componentes/` para visualizar os exemplos simulados.
 
+## Publicação
+
+Consulte [o guia de deploy](docs/deploy.md).
+
 ## Licenciamento
 
 O código-fonte é licenciado sob MIT (ver LICENSE). Textos, artigos, infográficos autorais e identidade visual não são abrangidos pela autorização MIT, salvo indicação expressa em contrário. Dados e materiais de terceiros seguem as respectivas licenças originais.

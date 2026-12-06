@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Indicador from '../../components/visual/Indicador.astro';
 import PainelIndicadores from '../../components/visual/PainelIndicadores.astro';
@@ -11,7 +12,7 @@ const pontos = [{rotulo:'2020',valor:25},{rotulo:'2021',valor:33},{rotulo:'2022'
 ---
 <BaseLayout title="Laboratório de componentes" demo={true}>
   <main class="article">
-    <a class="arrow" href="/">← Voltar ao início</a>
+    <a class="arrow" href={base}>← Voltar ao início</a>
     <div class="mono kicker" style="margin-top:28px">Laboratório / Design system</div>
     <h1>Componentes de dados.</h1>
     <p class="lead">Uma coleção de elementos reutilizáveis para construir narrativas e publicações com uma identidade consistente.</p>
