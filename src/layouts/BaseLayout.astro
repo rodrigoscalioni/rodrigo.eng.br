@@ -1,9 +1,8 @@
 ---
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-const { title = 'O mundo, em dados.', description = 'Investigações independentes e visualizações interativas a partir de dados públicos.', demo = false } = Astro.props;
+const { title = 'O mundo, em dados.', description = 'Investigações independentes e visualizações interativas a partir de dados públicos.', demo = false, prefix = './' } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -13,10 +12,10 @@ const { title = 'O mundo, em dados.', description = 'Investigações independent
 <title>{title} — rodrigo.eng.br</title>
 <meta name="description" content={description} />
 {demo && <meta name="robots" content="noindex" />}
-<link rel="icon" href={base+"favicon.svg"} type="image/svg+xml" />
+<link rel="icon" href={prefix + "favicon.svg"} type="image/svg+xml" />
 </head>
 <body>
-<Header />
+<Header prefix={prefix} />
 <slot />
 <Footer />
 </body>
