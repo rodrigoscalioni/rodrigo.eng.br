@@ -1,0 +1,13 @@
+---
+interface Props { titulo: string; tipo?: 'info' | 'atencao'; }
+const { titulo, tipo = 'info' } = Astro.props;
+---
+<aside class:list={['nota',tipo]}>
+  <strong>{titulo}</strong>
+  <div><slot /></div>
+</aside>
+<style>
+.nota{margin:25px 0;padding:14px 18px;background:#eaeef5;border-left:3px solid var(--blue);font-size:14px;color:var(--ink)}
+.atencao{border-left-color:#a56427;background:#f7eddf}
+.nota strong{display:block;margin-bottom:4px}
+</style>

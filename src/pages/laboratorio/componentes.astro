@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Indicador from '../../components/visual/Indicador.astro';
+import PainelIndicadores from '../../components/visual/PainelIndicadores.astro';
+import Nota from '../../components/visual/Nota.astro';
+import Fontes from '../../components/visual/Fontes.astro';
+import GraficoBarras from '../../components/visual/GraficoBarras.astro';
+import GraficoLinha from '../../components/visual/GraficoLinha.astro';
+const categorias = [{rotulo:'Categoria A',valor:84},{rotulo:'Categoria B',valor:62},{rotulo:'Categoria C',valor:39},{rotulo:'Categoria D',valor:18}];
+const pontos = [{rotulo:'2020',valor:25},{rotulo:'2021',valor:33},{rotulo:'2022',valor:31},{rotulo:'2023',valor:48},{rotulo:'2024',valor:56},{rotulo:'2025',valor:72}];
+---
+<BaseLayout title="Laboratório de componentes" demo={true}>
+  <main class="article">
+    <a class="arrow" href="/">← Voltar ao início</a>
+    <div class="mono kicker" style="margin-top:28px">Laboratório / Design system</div>
+    <h1>Componentes de dados.</h1>
+    <p class="lead">Uma coleção de elementos reutilizáveis para construir narrativas e publicações com uma identidade consistente.</p>
+    <Nota titulo="Ambiente demonstrativo" tipo="atencao">Todos os números desta página são fictícios e servem apenas para validar a apresentação dos componentes.</Nota>
+    <h2>Indicadores</h2>
+    <PainelIndicadores>
+      <Indicador titulo="Registros processados" valor="12.480" detalhe="Quantidade ilustrativa"/>
+      <Indicador titulo="Cobertura" valor="98,4%" detalhe="Percentual ilustrativo"/>
+      <Indicador titulo="Períodos" valor="6" detalhe="2020–2025"/>
+    </PainelIndicadores>
+    <h2>Comparações</h2>
+    <GraficoBarras titulo="Distribuição por categoria" itens={categorias} unidade="%" fonte="Dados simulados · sem fonte externa"/>
+    <h2>Evolução temporal</h2>
+    <GraficoLinha titulo="Evolução de um indicador" pontos={pontos} fonte="Dados simulados · sem fonte externa"/>
+    <h2>Notas editoriais</h2>
+    <Nota titulo="Como interpretar">As visualizações devem apresentar unidade, período de referência, origem e limitações sempre que aplicável.</Nota>
+    <Fontes fontes={[{nome:'IBGE — SIDRA',url:'https://sidra.ibge.gov.br/',detalhe:'Exemplo de referência; não utilizado nos dados fictícios.'}]}/>
+  </main>
+</BaseLayout>

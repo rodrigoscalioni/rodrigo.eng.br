@@ -16,4 +16,4 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - run: test -f dist/index.html && test -f dist/analises/demografia-demo/index.html
+      - run: test -f dist/index.html && test -f dist/analises/demografia-demo/index.html && test -f dist/laboratorio/componentes/index.html

@@ -1,0 +1,15 @@
+---
+interface Fonte { nome:string; url:string; detalhe?:string; }
+interface Props { fontes:Fonte[]; }
+const { fontes } = Astro.props;
+---
+<section class="fontes" aria-label="Fontes de dados">
+  <h2>Fontes e referências</h2>
+  <ul>{fontes.map(f => <li><a href={f.url} target="_blank" rel="noopener noreferrer">{f.nome} ↗</a>{f.detalhe && <span> — {f.detalhe}</span>}</li>)}</ul>
+</section>
+<style>
+.fontes{border-top:1px solid var(--line);margin:36px 0 0;padding-top:12px}
+.fontes a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.fontes li{margin:8px 0;font-size:14px}
+.fontes span{color:var(--muted)}
+</style>

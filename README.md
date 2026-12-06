@@ -37,7 +37,11 @@ Consulte [o padrão de integração](docs/publicacoes.md).
 
 ## Estado atual
 
-Versão 0.3: migração do protótipo visual 0.2 para Astro. As visualizações demográficas são fictícias e identificadas como demonstrações; as outras ideias ainda não são publicações. A hospedagem, DNS e HTTPS serão configurados depois da validação. O primeiro build bem-sucedido deverá ser seguido da inclusão do package-lock.json para instalações reproduzíveis.
+Versão 0.4: biblioteca visual inicial e página de laboratório, sobre a migração do protótipo 0.2 para Astro. As visualizações demográficas são fictícias e identificadas como demonstrações; as outras ideias ainda não são publicações. A hospedagem, DNS e HTTPS serão configurados depois da validação. O primeiro build bem-sucedido deverá ser seguido da inclusão do package-lock.json para instalações reproduzíveis.
+
+## Biblioteca visual
+
+Consulte [o catálogo de componentes](docs/componentes.md) e, no ambiente local, acesse `/laboratorio/componentes/` para visualizar os exemplos simulados.
 
 ## Licenciamento
 

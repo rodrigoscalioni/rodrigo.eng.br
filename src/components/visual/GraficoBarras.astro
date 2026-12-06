@@ -1,0 +1,26 @@
+---
+interface Item { rotulo:string; valor:number; }
+interface Props { titulo:string; itens:Item[]; unidade?:string; fonte?:string; }
+const { titulo, itens, unidade = '', fonte } = Astro.props;
+// Barras com origem zero: este componente aceita apenas valores não negativos.
+if (!itens.length || itens.some(i => !Number.isFinite(i.valor) || i.valor < 0)) throw new Error('Gráfico de barras: informe valores finitos e não negativos.');
+const maximo = Math.max(1,...itens.map(i=>i.valor));
+const formatar = (n:number) => new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(n)+unidade;
+---
+<figure class="grafico">
+  <figcaption>{titulo}</figcaption>
+  <ul>{itens.map(item => <li>
+    <div class="rotulo"><span>{item.rotulo}</span><strong>{formatar(item.valor)}</strong></div>
+    <div class="trilho" aria-hidden="true"><span style={`width:${100*item.valor/maximo}%`}></span></div>
+  </li>)}</ul>
+  {fonte && <small>{fonte}</small>}
+</figure>
+<style>
+.grafico{border:1px solid var(--line);background:white;padding:20px;margin:24px 0;border-radius:4px}
+figcaption{font-size:19px;font-weight:700;margin-bottom:18px}
+ul{list-style:none;margin:0;padding:0!important}
+li{margin:0 0 16px}.rotulo{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.trilho{background:#e5ebf4;height:17px;margin-top:6px;border-radius:2px;overflow:hidden}
+.trilho span{display:block;background:var(--blue);height:100%}
+small{display:block;color:var(--muted);font-size:12px;margin-top:18px}
+</style>
