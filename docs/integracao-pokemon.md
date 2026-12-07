@@ -14,3 +14,6 @@ Execução 47740726766 aprovada em 320, 390 e 1440 px, tanto na raiz quanto em /
 
 ## Candidata final
 Execução 47741142041: Astro atualizado, npm audit sem vulnerabilidades detectadas; seis cenários funcionais e axe-core WCAG 2.0/2.1 A/AA sem violações detectadas. A navegação por teclado na matriz foi testada. Não foi realizado teste manual com leitor de tela; esta limitação não equivale a certificação de conformidade. Revisão editorial ajustou a descrição de exposição para não atribuir efeito ao volume de lançamentos, esclareceu o IRIA e identificou a data como corte dos dados. A entrada do catálogo Pop e retirada de noindex foram preparadas **apenas na branch de revisão**, com testes de navegação e filtros. Versão da plataforma candidata 0.5.0. Fixar lockfile via workflow temporário restrito à branch e removê-lo antes do merge. O site principal não foi alterado. A publicação depende do reteste final e da decisão editorial de merge.
+
+## Lockfile
+Execução 47741572209 gerou e validou package-lock.json, npm ci, auditoria alta/crítica e build. Commit d11a5d60e0364ea901333992de4fea7313d900f1. A primeira CI da candidata foi disparada antes da existência do lockfile; falhou por esse motivo. Workflow temporário removido após geração; novo commit humano dispara a CI completa. Sem merge até validação.
