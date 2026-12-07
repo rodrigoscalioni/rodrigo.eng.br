@@ -6,7 +6,7 @@ Laboratório pessoal de dados. Análises independentes, narrativas e visualizaç
 
 ## Desenvolvimento local
 
-Requisitos: Node.js 22.12+ e npm.
+Requisitos da versão candidata: Node.js 24+ e npm. Astro 7.4.14 fixado para tratar alertas da auditoria; atualização em validação.
 
 ```bash
 npm install

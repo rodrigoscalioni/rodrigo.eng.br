@@ -4,6 +4,9 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);
+const axePath=require.resolve('axe-core/axe.min.js');
 
 const base = process.argv[2] || '/';
 const raiz = resolve('dist');
@@ -62,6 +65,10 @@ try {
     assert.equal(larguras[1],larguras[2]);
     assert.deepEqual(erros,[]);
     assert.ok((await page.locator('#metodologia').textContent()).includes('Copyright (c) 2021 TCGdex'));
+    await page.addScriptTag({path:axePath});
+    const a11y=await page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+    console.log('Acessibilidade',base,width,JSON.stringify(a11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
+    assert.equal(a11y.violations.length,0,'Violações automatizadas de acessibilidade; consultar log');
     console.log(base,width,'px: OK');
     await page.close();
   }
