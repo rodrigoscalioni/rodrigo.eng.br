@@ -17,3 +17,19 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: test -f dist/index.html && test -f dist/analises/demografia-demo/index.html && test -f dist/laboratorio/componentes/index.html
+      - name: Verificar integridade dos agregados
+        run: python3 scripts/verificar-snapshot-pokemon.py
+      - name: Verificar rota e dados estáticos
+        run: test -f dist/analises/pokemon-desigualdade/index.html && test -f dist/dados/pokemon-desigualdade/temporal.json
+      - name: Instalar navegador para testes (somente CI)
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Testar integração na raiz
+        run: node scripts/testar-pokemon.mjs /
+      - name: Compilar com base de projeto
+        env:
+          PAGES_BASE_PATH: /rodrigo.eng.br
+        run: npm run build
+      - name: Testar integração sob base de projeto
+        run: node scripts/testar-pokemon.mjs /rodrigo.eng.br/
