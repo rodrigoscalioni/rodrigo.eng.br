@@ -1,1 +1,21 @@
-<footer class="footer"><div class="wrap"><span>© {new Date().getFullYear()} Rodrigo Scalioni · Projeto independente</span><span>Versão 0.4 · Em desenvolvimento</span></div></footer>
+---
+import RedesSociais from './RedesSociais.astro';
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <strong>rodrigo.eng.br</strong>
+      <RedesSociais compacto={true} />
+    </div>
+    <div class="footer-meta">
+      <span>© {new Date().getFullYear()} Rodrigo Scalioni · Projeto independente</span>
+      <span>O mundo, em dados. · Versão 0.4</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer .wrap { display:block; }
+  .footer-brand { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  .footer-brand strong { color:var(--ink); font-size:16px; letter-spacing:-.03em; }
+  .footer-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 18px; padding-top:14px; }
+</style>
