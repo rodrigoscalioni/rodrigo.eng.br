@@ -6,7 +6,7 @@ import dados from '../../data/pokemon/representacao.json';
 const temporalUrl = '../../dados/pokemon-desigualdade/temporal.json';
 const seguro = JSON.stringify(dados).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
 ---
-<BaseLayout prefix="../../" title="Todos os Pokémon são iguais, mas alguns são mais iguais que outros" description="Uma investigação sobre a desigualdade na representação das espécies de Pokémon ao longo da história do TCG." demo={true}>
+<BaseLayout prefix="../../" title="Todos os Pokémon são iguais, mas alguns são mais iguais que outros" description="Uma investigação sobre a desigualdade na representação das espécies de Pokémon ao longo da história do TCG.">
   <main class="pokemon-report">
     <div class="wrap" style="padding-top:20px"><a href="../../#explorar" class="arrow">← Voltar às análises</a></div>
     <Fragment set:html={reportagem} />

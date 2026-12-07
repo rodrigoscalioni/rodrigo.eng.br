@@ -5,4 +5,6 @@ export const categorias = [
 ];
 
 // Incluir apenas investigações aprovadas para divulgação no catálogo.
-export const ideias = [];
+export const ideias = [
+  { tema: 'pop', titulo: 'Todos os Pokémon são iguais, mas alguns são mais iguais que outros.', resumo: 'Uma investigação sobre a desigualdade na representação das 1.025 espécies de Pokémon ao longo da história do TCG.', href: './analises/pokemon-desigualdade/' },
+];
