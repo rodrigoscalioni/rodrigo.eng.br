@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PiramideEtaria from '../components/PiramideEtaria.astro';
 import Catalogo from '../components/Catalogo.astro';
 import RedesSociais from '../components/RedesSociais.astro';
 ---
@@ -8,7 +7,6 @@ import RedesSociais from '../components/RedesSociais.astro';
 <main class="wrap">
 <section class="hero"><div><div class="mono kicker"><span class="dot"></span> Um projeto independente de dados · versão beta</div><h1>O mundo,<br/>em <em>dados.</em></h1><p>Investigações sobre o cotidiano, a sociedade e a tecnologia. Dados públicos transformados em histórias, perguntas e novas perspectivas.</p></div>
 <div class="heroaside"><div class="mono">Curiosidade como ponto de partida.</div><p>Da coleta de dados à visualização, cada estudo é uma oportunidade de entender melhor o mundo e compartilhar o caminho até a descoberta.</p><a class="arrow" href="#explorar">Explorar o laboratório ↓</a></div></section>
-<section class="feature" aria-label="Análise demonstrativa em destaque"><div class="featuretext"><div class="mono">01 / DEMOGRAFIA · PROTÓTIPO</div><h2>O Brasil está<br/>envelhecendo.</h2><p>Uma proposta de jornada visual pelas mudanças na estrutura etária do país.</p><a class="cta" href="./analises/demografia-demo/">Explorar demonstração <span>↗</span></a></div><div class="featureviz"><PiramideEtaria destaque={true}/><div class="vizcap">Visualização conceitual · dados simulados</div></div></section>
 <Catalogo />
 <section id="sobre" class="about"><div><div class="mono kicker">Por trás dos dados</div><h2>Rodrigo Scalioni</h2></div><div><p>Engenharia de dados, ciência de dados e tecnologia. Este espaço nasce da curiosidade de investigar questões reais, construir visualizações e compartilhar métodos de análise. A proposta é unir rigor técnico, clareza e liberdade para experimentar.</p><RedesSociais /></div></section>
 </main></BaseLayout>

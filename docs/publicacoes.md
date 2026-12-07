@@ -2,6 +2,13 @@
 
 Cada projeto `analise-<tema>` é independente e deve documentar origem, licença, data de referência, procedimentos e limitações. Não incluir dados pessoais ou bases cuja redistribuição não seja autorizada.
 
+## Categorias editoriais
+
+- **Pop** (`pop`): cultura pop e entretenimento.
+- **Dados e IA** (`dados-e-ia`): ciência de dados, inteligência artificial e tecnologia.
+
+O catálogo é centralizado em `src/data/catalogo.js`. O filtro Todos exibe ambas as categorias. Exemplos fictícios ficam no laboratório, não no catálogo editorial.
+
 ## Fluxo inicial
 
 1. Desenvolver e validar a análise no repositório específico.

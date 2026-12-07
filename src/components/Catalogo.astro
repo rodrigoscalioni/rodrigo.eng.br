@@ -1,20 +1,45 @@
 ---
-import { ideias } from '../data/catalogo.js';
-const filtros = [{id:'todos',label:'Todos'},{id:'economia',label:'Economia'},{id:'sociedade',label:'Sociedade'},{id:'mobilidade',label:'Mobilidade'}];
+import { categorias, ideias } from '../data/catalogo.js';
+const filtros = [{id:'todos',label:'Todos'}, ...categorias];
 ---
 <section class="section" id="explorar">
-<div class="sectionhead"><div><div class="mono kicker">O catálogo</div><h2>Próximas investigações</h2></div>
-<div class="filters" role="group" aria-label="Filtrar temas">
-{filtros.map(f => <button type="button" class:list={['filter',{active:f.id==='todos'}]} data-filter={f.id} aria-pressed={String(f.id==='todos')}>{f.label}</button>)}
-</div></div>
-<div class="grid">
-{ideias.map(ideia => <article class="story" data-topic={ideia.tema}>
-<div class:list={['thumb',ideia.tema]}>
-{ideia.tema==='economia' ? <svg viewBox="0 0 340 184" role="img" aria-label="Ilustração abstrata de série temporal"><g stroke="#9baecb" opacity=".55" stroke-dasharray="3 5"><path d="M25 40H315 M25 80H315 M25 120H315 M25 160H315"/></g><path d="M25 147 L65 138 105 110 145 119 185 82 225 88 265 45 315 29 L315 160H25Z" fill="#163b6d" opacity=".10"/><path d="M25 147 L65 138 105 110 145 119 185 82 225 88 265 45 315 29" fill="none" stroke="#2f6fed" stroke-width="3"/><circle cx="315" cy="29" r="5" fill="#2f6fed"/><path d="M25 151L65 145 105 142 145 137 185 130 225 117 265 112 315 100" stroke="#bd783b" stroke-width="2" fill="none"/></svg> :
-ideia.tema==='mobilidade' ? <svg viewBox="0 0 340 184" role="img" aria-label="Ilustração abstrata de conexões entre cidades"><g fill="none" stroke="#163b6d" opacity=".65"><path d="M170 110Q90 -4 48 60M170 110Q220 -12 284 38M170 110Q280 75 300 144M170 110Q120 166 42 133M170 110Q110 29 123 33M170 110Q251 139 230 166" stroke-width="1.4"/><circle cx="170" cy="110" r="25" opacity=".35"/><circle cx="170" cy="110" r="42" opacity=".2"/></g><g fill="#163b6d">{[[170,110],[48,60],[284,38],[300,144],[42,133],[123,33],[230,166]].map(([x,y],i)=><circle cx={x} cy={y} r={i===0?8:4}/>)}</g></svg> :
-<svg viewBox="0 0 340 184" role="img" aria-label="Ilustração abstrata de matriz de dados">{Array.from({length:90},(_,i)=><circle cx={37+(i%15)*19} cy={33+Math.floor(i/15)*23} r="5.5" fill={i%7===0?'#b96f39':i%5===0?'#163b6d':'#b99c7c'} opacity={i%3===0?.6:.9}/>)}</svg>}
-</div><div class="meta">{ideia.categoria} <span class="soon">· Ideia em estudo</span></div><h3>{ideia.titulo}</h3><p>{ideia.resumo}</p></article>)}
-</div></section>
+  <div class="sectionhead">
+    <div><div class="mono kicker">O catálogo</div><h2>Explorar análises</h2></div>
+    <div class="filters" role="group" aria-label="Filtrar categorias">
+      {filtros.map(f => <button type="button" class:list={['filter',{active:f.id==='todos'}]} data-filter={f.id} aria-pressed={String(f.id==='todos')}>{f.label}</button>)}
+    </div>
+  </div>
+  <div class="categorias-grid">
+    {categorias.map(categoria => {
+      const itens = ideias.filter(ideia => ideia.tema === categoria.id);
+      return <section class="categoria" data-topic={categoria.id} aria-label={categoria.label}>
+        <div class="categoria-topo"><div class="mono kicker">Categoria</div>
+          <svg viewBox="0 0 80 48" width="80" height="48" aria-hidden="true">
+            {categoria.id === 'pop' ? <g fill="none" stroke="#163b6d" stroke-width="2"><circle cx="23" cy="24" r="15"/><path d="M23 16v16m-8-8h16"/><circle cx="57" cy="24" r="15" stroke="#b9783e"/><path d="m51 24 4 4 8-9" stroke="#b9783e"/></g> : <g fill="none" stroke="#163b6d" stroke-width="2"><path d="M10 38V10M10 38H72M17 32l15-13 12 5 19-16"/><circle cx="32" cy="19" r="3" fill="#e6a15d"/><circle cx="44" cy="24" r="3" fill="#e6a15d"/><circle cx="63" cy="8" r="3" fill="#e6a15d"/></g>}
+          </svg>
+        </div>
+        <h3>{categoria.label}</h3>
+        <p>{categoria.descricao}</p>
+        {itens.length === 0 ? <p class="status">Em breve, novas análises.</p> : <div class="investigacoes">
+          {itens.map(ideia => <article class="story"><h4>{ideia.titulo}</h4><p>{ideia.resumo}</p>{ideia.href ? <a class="arrow" href={ideia.href}>Explorar análise ↗</a> : <p class="status">Em desenvolvimento</p>}</article>)}
+        </div>}
+      </section>;
+    })}
+  </div>
+</section>
+<style>
+  .categorias-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+  .categoria{padding:24px;border:1px solid var(--line);border-radius:4px;background:#fff;min-width:0}
+  .categoria[hidden]{display:none}
+  .categoria-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .categoria h3{font-size:28px;letter-spacing:-.04em;margin:12px 0 8px;line-height:1.2}
+  .categoria p{margin:0;color:var(--muted);font-size:15px}
+  .categoria .status{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:12px}
+  .investigacoes{margin-top:20px}
+  .investigacoes article{padding:15px 0;border-top:1px solid var(--line)}
+  .investigacoes h4{margin:0 0 7px;font-size:19px}
+  @media(max-width:760px){.categorias-grid{grid-template-columns:1fr;gap:16px}}
+</style>
 <script>
 const filtros = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 filtros.forEach(botao => botao.addEventListener('click', () => {
