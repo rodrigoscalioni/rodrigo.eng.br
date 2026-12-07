@@ -6,10 +6,10 @@ Laboratório pessoal de dados. Análises independentes, narrativas e visualizaç
 
 ## Desenvolvimento local
 
-Requisitos: Node.js 22.12+ e npm.
+Requisitos: Node.js 24+ e npm. Astro 7.4.14.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -37,7 +37,7 @@ Consulte [o padrão de integração](docs/publicacoes.md).
 
 ## Estado atual
 
-Versão 0.4: biblioteca visual inicial e página de laboratório, sobre a migração do protótipo 0.2 para Astro. As visualizações demográficas são fictícias e identificadas como demonstrações; as outras ideias ainda não são publicações. A hospedagem, DNS e HTTPS serão configurados depois da validação. O primeiro build bem-sucedido deverá ser seguido da inclusão do package-lock.json para instalações reproduzíveis.
+Versão candidata 0.5.0: primeira publicação da categoria Pop, integração Astro e agregados estáticos versionados. Demonstrações demográficas continuam identificadas como dados fictícios. O domínio e a hospedagem já existem; a nova versão permanece em revisão no PR #1 até aprovação e merge.
 
 ## Biblioteca visual
 

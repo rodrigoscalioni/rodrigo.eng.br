@@ -8,12 +8,37 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: npm install --no-audit --no-fund
+          node-version: '24'
+      - run: |
+          npm ci --no-audit --no-fund
       - run: npm run build
       - run: test -f dist/index.html && test -f dist/analises/demografia-demo/index.html && test -f dist/laboratorio/componentes/index.html
+      - name: Verificar integridade dos agregados
+        run: python3 scripts/verificar-snapshot-pokemon.py
+      - name: Verificar rota e dados estáticos
+        run: test -f dist/analises/pokemon-desigualdade/index.html && test -f dist/dados/pokemon-desigualdade/temporal.json
+      - name: Inventariar vulnerabilidades de dependências
+        run: npm audit --json > npm-audit.json || true
+      - name: Registrar inventário de dependências
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit
+          path: npm-audit.json
+      - name: Bloquear vulnerabilidades altas e críticas
+        run: npm audit --audit-level=high
+      - name: Instalar navegador para testes (somente CI)
+        run: |
+          npx playwright install --with-deps chromium
+      - name: Testar integração na raiz
+        run: node scripts/testar-pokemon.mjs /
+      - name: Compilar com base de projeto
+        env:
+          PAGES_BASE_PATH: /rodrigo.eng.br
+        run: npm run build
+      - name: Testar integração sob base de projeto
+        run: node scripts/testar-pokemon.mjs /rodrigo.eng.br/

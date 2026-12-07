@@ -1,6 +1,6 @@
 {
   "name": "rodrigo-eng-br",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,9 +9,13 @@
     "preview": "astro preview"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.0.0"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.56.1"
   }
 }
