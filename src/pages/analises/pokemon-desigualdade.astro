@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import reportagem from '../../data/pokemon/reportagem.html?raw';
+import '../../styles/pokemon.css';
+import dados from '../../data/pokemon/representacao.json';
+const temporalUrl = '../../dados/pokemon-desigualdade/temporal.json';
+const seguro = JSON.stringify(dados).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+---
+<BaseLayout prefix="../../" title="Todos os Pokémon são iguais, mas alguns são mais iguais que outros" description="Uma investigação sobre a desigualdade na representação das espécies de Pokémon ao longo da história do TCG." demo={true}>
+  <main class="pokemon-report">
+    <div class="wrap" style="padding-top:20px"><a href="../../#explorar" class="arrow">← Voltar às análises</a></div>
+    <Fragment set:html={reportagem} />
+    <noscript><p class="wrap">Ative JavaScript para visualizar os gráficos e a Pokédex interativa.</p></noscript>
+    <script is:inline id="dados" type="application/json" data-temporal={temporalUrl} set:html={seguro}></script>
+  </main>
+  <script>
+    import '../../scripts/pokemon.js';
+  </script>
+</BaseLayout>
