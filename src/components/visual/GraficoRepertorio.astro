@@ -37,14 +37,18 @@ if(tipo==='dispersao')exigir(pontos.length>0&&pontos.every(p=>numero(p.x)&&numer
 const sx=escala(pontos.map(p=>p.x)),sy=escala(pontos.map(p=>p.y)),px=(v:number)=>53+342*(v-sx.lo)/sx.amp,py=(v:number)=>207-166*(v-sy.lo)/sy.amp;
 if(tipo==='heatmap')exigir(colunas.length>0&&linhas.length>0&&linhas.every(l=>l.valores.length===colunas.length&&l.valores.every(v=>numero(v)&&v>=0)),'matriz retangular não negativa exigida');
 const calorMax=Math.max(1,...linhas.flatMap(l=>l.valores)),cw=330/Math.max(1,colunas.length),ch=164/Math.max(1,linhas.length);
-const calor=(v:number)=>{const t=v/calorMax;return 'rgb('+[234,239,246].map((c,i)=>Math.round(c+([22,59,109][i]-c)*t)).join(',')+')'};
+const canaisCalor=(v:number)=>{const t=v/calorMax;return [234,239,246].map((c,i)=>Math.round(c+([22,59,109][i]-c)*t))};
+const calor=(v:number)=>'rgb('+canaisCalor(v).join(',')+')';
+// Escolher texto preto ou branco pelo contraste de luminância relativo.
+const textoCalor=(v:number)=>{const [r,g,b]=canaisCalor(v).map(c=>{const s=c/255;return s<=.04045?s/12.92:((s+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.179?'#000':'#fff'};
 if(tipo==='sankey')exigir(fluxos.length>0&&fluxos.every(f=>numero(f.valor)&&f.valor>0),'fluxos positivos e finitos exigidos');
 const origens=[...new Set(fluxos.map(f=>f.origem))],destinos=[...new Set(fluxos.map(f=>f.destino))];
 const somaFluxo=fluxos.reduce((s,f)=>s+f.valor,0);
-const escalaFluxo=(184-12*Math.max(0,origens.length-1,destinos.length-1))/(somaFluxo||1);
+const lacuna=Math.min(12,92/Math.max(1,origens.length-1,destinos.length-1));
+const escalaFluxo=(184-lacuna*Math.max(0,origens.length-1,destinos.length-1))/(somaFluxo||1);
 const nos=(nomes:string[],lado:'origem'|'destino')=>{
-  let y=28+(Math.max(origens.length,destinos.length)-nomes.length)*6;
-  return nomes.map((nome,j)=>{const v=fluxos.filter(f=>f[lado]===nome).reduce((s,f)=>s+f.valor,0),h=v*escalaFluxo,n={nome,y,h,v,cor:cores[j%cores.length],offset:0};y+=h+12;return n});
+  let y=28+(Math.max(origens.length,destinos.length)-nomes.length)*lacuna/2;
+  return nomes.map((nome,j)=>{const v=fluxos.filter(f=>f[lado]===nome).reduce((s,f)=>s+f.valor,0),h=v*escalaFluxo,n={nome,y,h,v,cor:cores[j%cores.length],offset:0};y+=h+lacuna;return n});
 };
 const esq=nos(origens,'origem'),dir=nos(destinos,'destino');
 const bandas=fluxos.map(f=>{const a=esq.find(n=>n.nome===f.origem)!,b=dir.find(n=>n.nome===f.destino)!,h=f.valor*escalaFluxo,y=a.y+a.offset,z=b.y+b.offset;a.offset+=h;b.offset+=h;return {...f,cor:a.cor,d:'M104 '+y+' C185 '+y+' 235 '+z+' 316 '+z+' L316 '+(z+h)+' C235 '+(z+h)+' 185 '+(y+h)+' 104 '+(y+h)+'Z'}});
@@ -96,7 +100,7 @@ if(tipo==='cascata'){cabecalhos=['Etapa','Valor','Saldo'];tabela=etapas.map(e=>[
     </g>}
     {tipo==='heatmap' && <g>
       {colunas.map((c,j)=><text x={68+(j+.5)*cw} y="25" text-anchor="middle">{c}</text>)}
-      {linhas.map((l,i)=><g><text x="58" y={38+(i+.5)*ch+4} text-anchor="end">{l.rotulo}</text>{l.valores.map((v,j)=><g><rect x={68+j*cw} y={38+i*ch} width={cw-3} height={ch-3} rx="2" fill={calor(v)}><title>{l.rotulo} / {colunas[j]}: {valor(v)}</title></rect><text x={68+(j+.5)*cw-1.5} y={38+(i+.5)*ch+3} text-anchor="middle" style={'fill:'+(v/calorMax>.57?'white':'#0F2747')}>{fmt(v)}</text></g>)}</g>)}
+      {linhas.map((l,i)=><g><text x="58" y={38+(i+.5)*ch+4} text-anchor="end">{l.rotulo}</text>{l.valores.map((v,j)=><g><rect x={68+j*cw} y={38+i*ch} width={cw-3} height={ch-3} rx="2" fill={calor(v)}><title>{l.rotulo} / {colunas[j]}: {valor(v)}</title></rect><text x={68+(j+.5)*cw-1.5} y={38+(i+.5)*ch+3} text-anchor="middle" style={'fill:'+textoCalor(v)}>{fmt(v)}</text></g>)}</g>)}
       {[0,.25,.5,.75,1].map((t,j)=><rect x={68+j*26} y="220" width="26" height="10" fill={calor(t*calorMax)}/>)}
       <text x="68" y="242">0</text><text x="198" y="242" text-anchor="end">{valor(calorMax)}</text>
     </g>}
