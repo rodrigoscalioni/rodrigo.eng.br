@@ -14,8 +14,24 @@ const filtros = [{id:'todos',label:'Todos'}, ...categorias];
       const itens = ideias.filter(ideia => ideia.tema === categoria.id);
       return <section class="categoria" data-topic={categoria.id} aria-label={categoria.label}>
         <div class="categoria-topo"><div class="mono kicker">Categoria</div>
-          <svg viewBox="0 0 80 48" width="80" height="48" aria-hidden="true">
-            {categoria.id === 'pop' ? <g fill="none" stroke="#163b6d" stroke-width="2"><circle cx="23" cy="24" r="15"/><path d="M23 16v16m-8-8h16"/><circle cx="57" cy="24" r="15" stroke="#b9783e"/><path d="m51 24 4 4 8-9" stroke="#b9783e"/></g> : <g fill="none" stroke="#163b6d" stroke-width="2"><path d="M10 38V10M10 38H72M17 32l15-13 12 5 19-16"/><circle cx="32" cy="19" r="3" fill="#e6a15d"/><circle cx="44" cy="24" r="3" fill="#e6a15d"/><circle cx="63" cy="8" r="3" fill="#e6a15d"/></g>}
+          <svg viewBox="0 0 160 120" width="88" height="66" aria-hidden="true" focusable="false">
+            {categoria.id === 'pop' ? (
+              <g transform="translate(80 60)">
+                <rect x="-40" y="-31" width="48" height="65" rx="5" transform="rotate(-15)" fill="#163B6D"/>
+                <rect x="-20" y="-35" width="48" height="65" rx="5" transform="rotate(12)" fill="#E6A15D" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M-4 -14 17 0-4 14Z" fill="#0F2747" transform="rotate(12)"/>
+              </g>
+            ) : (
+              <g>
+                <rect x="33" y="67" width="24" height="30" rx="3" fill="#163B6D"/>
+                <rect x="68" y="52" width="24" height="45" rx="3" fill="#163B6D"/>
+                <rect x="103" y="35" width="24" height="62" rx="3" fill="#E6A15D"/>
+                <path d="M45 52 80 37 115 20" fill="none" stroke="#0F2747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="45" cy="52" r="3.5" fill="#0F2747"/>
+                <circle cx="80" cy="37" r="3.5" fill="#0F2747"/>
+                <circle cx="115" cy="20" r="3.5" fill="#0F2747"/>
+              </g>
+            )}
           </svg>
         </div>
         <h3>{categoria.label}</h3>
