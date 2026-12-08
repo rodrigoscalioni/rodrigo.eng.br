@@ -22,7 +22,7 @@ A identidade azul-marinho e as regras de tipografia são centralizadas em `src/s
 | Fontes | Referências e links para a origem dos dados |
 | PiramideEtaria | Demonstração específica, com dados fictícios e seleção de ano |
 
-A biblioteca agrupa 13 exemplos em oito categorias analíticas, além de uma seção de notas. O índice usa links de âncora, e cada seção oferece retorno ao índice. Os gráficos são exibidos em duas colunas quando há espaço e em uma coluna em telas menores. Os novos SVGs compartilham um componente com propriedades específicas por tipo; os dados completos podem ser consultados em tabelas expansíveis. Para novos conjuntos, revisar quantidade e extensão de rótulos, domínio, unidades e legibilidade no celular antes de publicar.
+A biblioteca agrupa 13 exemplos em oito categorias analíticas. A página termina com a pirâmide etária interativa, sem referências externas ilustrativas; os componentes Nota e Fontes permanecem disponíveis para publicações reais. O índice usa links de âncora, e cada seção oferece retorno ao índice. Os gráficos são exibidos em duas colunas quando há espaço e em uma coluna em telas menores. Os novos SVGs compartilham um componente com propriedades específicas por tipo; os dados completos podem ser consultados em tabelas expansíveis. Para novos conjuntos, revisar quantidade e extensão de rótulos, domínio, unidades e legibilidade no celular antes de publicar.
 
 ## Exemplo
 
