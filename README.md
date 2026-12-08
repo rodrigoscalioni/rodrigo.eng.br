@@ -4,6 +4,12 @@ Laboratório pessoal de dados. Análises independentes, narrativas e visualizaç
 
 **O mundo, em dados.**
 
+## Propósito e colaboração com IA
+
+O Laboratório de Dados é um portfólio de investigações e um experimento sobre novas formas de trabalhar com dados. A plataforma e as análises são desenvolvidas com assistência de inteligência artificial, para concentrar o esforço do autor nas perguntas, na investigação, na interpretação e nas decisões metodológicas e editoriais. A IA apoia a engenharia de dados, o código, as visualizações e a redação; não substitui a responsabilidade do autor pela publicação.
+
+A qualidade das evidências, a reprodutibilidade e a transparência prevalecem sobre a velocidade de produção. Cada análise deve documentar o uso efetivo de IA, as verificações realizadas e suas limitações, conforme o [padrão editorial](docs/publicacoes.md).
+
 ## Desenvolvimento local
 
 Requisitos: Node.js 24+ e npm. Astro 7.4.14.
