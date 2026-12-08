@@ -1,0 +1,64 @@
+---
+interface Item { rotulo:string; volume:number; variacao:number; }
+interface Props { titulo:string; itens:Item[]; fonte:string; }
+const {titulo,itens,fonte}=Astro.props;
+if(!itens.length||itens.some(i=>!Number.isFinite(i.volume)||i.volume<0||!Number.isFinite(i.variacao))) throw new Error('Tabela: valores inválidos');
+const max=Math.max(1,...itens.map(i=>i.volume));
+const fmt=(v:number)=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(v);
+---
+<figure class="tabela-analitica" data-tabela-analitica>
+  <figcaption>{titulo}</figcaption>
+  <div class="rolagem" tabindex="0" role="region" aria-label={titulo}>
+    <table>
+      <thead><tr>
+        <th scope="col"><button type="button" data-coluna="0" data-tipo="texto">Categoria <span aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" data-coluna="1" data-tipo="numero">Volume <span aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" data-coluna="2" data-tipo="numero">Variação <span aria-hidden="true">↕</span></button></th>
+      </tr></thead>
+      <tbody>
+        {itens.map(i=><tr>
+          <th scope="row" data-valor={i.rotulo}>{i.rotulo}</th>
+          <td data-valor={i.volume}><div class="valor">{fmt(i.volume)}</div><div class="trilho" aria-hidden="true"><span style={'width:'+100*i.volume/max+'%'}></span></div></td>
+          <td data-valor={i.variacao} class:list={['variacao',{negativa:i.variacao<0}]}>{i.variacao>0?'+':''}{fmt(i.variacao)}%</td>
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+  <small>Selecione o cabeçalho para ordenar. · {fonte}</small>
+</figure>
+<script>
+document.querySelectorAll<HTMLElement>('[data-tabela-analitica]').forEach(figura=>{
+  const tabela=figura.querySelector('table');
+  const corpo=tabela?.tBodies[0];
+  if(!tabela||!corpo)return;
+  const botoes=tabela.querySelectorAll<HTMLButtonElement>('[data-coluna]');
+  botoes.forEach(botao=>botao.addEventListener('click',()=>{
+    const coluna=Number(botao.dataset.coluna),th=botao.closest('th');
+    const crescente=th?.getAttribute('aria-sort')!=='ascending';
+    const linhas=Array.from(corpo.rows);
+    linhas.sort((a,b)=>{
+      const x=a.cells[coluna].dataset.valor||'',y=b.cells[coluna].dataset.valor||'';
+      const d=botao.dataset.tipo==='numero'?Number(x)-Number(y):x.localeCompare(y,'pt-BR');
+      return crescente?d:-d;
+    });
+    botoes.forEach(b=>{b.closest('th')?.removeAttribute('aria-sort');const s=b.querySelector('span');if(s)s.textContent='↕'});
+    th?.setAttribute('aria-sort',crescente?'ascending':'descending');
+    const s=botao.querySelector('span');if(s)s.textContent=crescente?'↑':'↓';
+    corpo.append(...linhas);
+  }));
+});
+</script>
+<style>
+.tabela-analitica{border:1px solid var(--line);background:white;padding:20px;margin:24px 0;border-radius:4px;min-width:0}
+figcaption{font-size:19px;font-weight:700;margin-bottom:14px}
+.rolagem{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:#eaeef5}thead button{background:none;border:0;padding:0;color:var(--ink);font-weight:700;font-size:13px}
+tbody tr:nth-child(even){background:#f7f8fb}td{text-align:right}
+.trilho{background:#e5ebf4;height:6px;min-width:50px;margin-top:5px;border-radius:2px;overflow:hidden}
+.trilho span{display:block;height:100%;background:var(--blue)}
+.variacao{font-weight:650;color:var(--blue)}.negativa{color:#925018}
+small{display:block;font-size:12px;color:var(--muted);margin-top:14px}
+@media(max-width:760px){.tabela-analitica{padding:14px}}
+</style>
