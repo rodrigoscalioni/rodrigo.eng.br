@@ -6,7 +6,21 @@ import RedesSociais from '../components/RedesSociais.astro';
 <BaseLayout>
 <main class="wrap">
 <section class="hero"><div><div class="mono kicker"><span class="dot"></span> Um projeto independente de dados · versão beta</div><h1>O mundo,<br/>em <em>dados.</em></h1><p>Investigações sobre o cotidiano, a sociedade e a tecnologia. Dados públicos transformados em histórias, perguntas e novas perspectivas.</p></div>
-<div class="heroaside"><div class="mono">Curiosidade como ponto de partida.</div><p>Da coleta de dados à visualização, cada estudo é uma oportunidade de entender melhor o mundo e compartilhar o caminho até a descoberta.</p><a class="arrow" href="#explorar">Explorar o laboratório ↓</a></div></section>
+<div class="heroaside"><div class="mono">Curiosidade como ponto de partida.</div><p>Com inteligência artificial como parceira de desenvolvimento, o foco está nas perguntas, na investigação dos dados e na compreensão das descobertas.</p><a class="arrow" href="#explorar">Explorar o laboratório ↓</a></div></section>
 <Catalogo />
-<section id="sobre" class="about"><div><div class="mono kicker">Por trás dos dados</div><h2>Rodrigo Scalioni</h2></div><div><p>Engenharia de dados, ciência de dados e tecnologia. Este espaço nasce da curiosidade de investigar questões reais, construir visualizações e compartilhar métodos de análise. A proposta é unir rigor técnico, clareza e liberdade para experimentar.</p><RedesSociais /></div></section>
+<section id="sobre" class="about">
+  <div><div class="mono kicker">Por trás dos dados</div><h2>Rodrigo Scalioni</h2><RedesSociais /></div>
+  <div class="proposta">
+    <h3>Curiosidade humana. Inteligência artificial. Conhecimento compartilhado.</h3>
+    <p>O Laboratório de Dados é um projeto independente de análises, desenvolvido em colaboração com inteligência artificial. A proposta é explorar o mundo por meio dos dados e compartilhar o caminho até as descobertas.</p>
+    <p>Da construção da plataforma à engenharia de dados, ao código e às visualizações, a IA é uma parceira de desenvolvimento. Assim, posso concentrar meus esforços no que realmente importa: fazer boas perguntas, investigar, questionar resultados e compreender o mundo.</p>
+    <p>A curadoria, as decisões metodológicas e a responsabilidade editorial permanecem humanas. Cada estudo deve explicitar suas fontes, métodos, validações e limitações, inclusive o papel da IA.</p>
+    <p>Mais do que um portfólio de análises, este espaço é também um experimento sobre novas formas de trabalhar com dados na era da inteligência artificial.</p>
+  </div>
+</section>
 </main></BaseLayout>
+
+<style>
+  .proposta h3 { font-size:clamp(23px,3vw,32px); line-height:1.2; letter-spacing:-.04em; margin:0 0 20px; }
+  .proposta p + p { margin-top:14px; }
+</style>
