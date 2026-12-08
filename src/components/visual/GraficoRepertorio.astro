@@ -1,0 +1,134 @@
+---
+type Tipo = 'rosca' | 'treemap' | 'histograma' | 'boxplot' | 'dispersao' | 'heatmap' | 'sankey' | 'cascata';
+interface Item { rotulo:string; valor:number; grupo?:string; }
+interface Props {
+  titulo:string; tipo:Tipo; fonte:string; unidade?:string;
+  itens?:Item[]; amostras?:{rotulo:string; valores:number[]}[];
+  pontos?:{x:number; y:number}[]; eixoX?:string; eixoY?:string;
+  colunas?:string[]; linhas?:{rotulo:string; valores:number[]}[];
+  fluxos?:{origem:string; destino:string; valor:number}[];
+}
+const {titulo,tipo,fonte,unidade='',itens=[],amostras=[],pontos=[],eixoX='',eixoY='',colunas=[],linhas=[],fluxos=[]}=Astro.props;
+const cores=['#163B6D','#E6A15D','#2F6FED','#9AB4D5','#58677C'];
+const fmt=(v:number)=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(v);
+const valor=(v:number)=>fmt(v)+unidade;
+const exigir=(cond:boolean,msg:string)=>{if(!cond)throw new Error(titulo+': '+msg)};
+const total=itens.reduce((s,i)=>s+i.valor,0);
+const numero=(v:number)=>Number.isFinite(v);
+const categorias=['rosca','treemap','histograma'].includes(tipo);
+if(categorias) exigir(itens.length>0&&itens.every(i=>numero(i.valor)&&i.valor>=0)&&total>0,'valores não negativos e total positivo exigidos');
+const max=Math.max(1,...itens.map(i=>i.valor));
+let acumulado=0;
+const fatias=itens.map((i,j)=>{const inicio=acumulado;acumulado+=i.valor;return {...i,cor:cores[j%cores.length],inicio:inicio/(total||1),proporcao:i.valor/(total||1)}});
+const grupos=[...new Set(itens.map(i=>i.grupo||'Total'))];
+let cx=14;
+const retangulos=tipo==='treemap'?grupos.flatMap((g,j)=>{
+  const membros=itens.filter(i=>(i.grupo||'Total')===g);
+  const soma=membros.reduce((s,i)=>s+i.valor,0),w=392*soma/total,x=cx;cx+=w;
+  let y=25;
+  return membros.filter(i=>i.valor>0).map((i,k)=>{const h=184*i.valor/soma,top=y;y+=h;return {...i,grupo:g,x,y:top,w,h,cor:cores[(j*2+k)%cores.length]}});
+}):[];
+const quantil=(a:number[],p:number)=>{const k=(a.length-1)*p,i=Math.floor(k);return a[i]+(a[Math.min(i+1,a.length-1)]-a[i])*(k-i)};
+if(tipo==='boxplot')exigir(amostras.length>0&&amostras.every(a=>a.valores.length>=4&&a.valores.every(numero)),'amostras com pelo menos quatro valores finitos');
+const caixas=amostras.map(a=>{const v=[...a.valores].sort((x,y)=>x-y),q1=quantil(v,.25),q2=quantil(v,.5),q3=quantil(v,.75),iqr=q3-q1,internos=v.filter(x=>x>=q1-1.5*iqr&&x<=q3+1.5*iqr);return {...a,q1,q2,q3,min:internos[0],max:internos[ internos.length-1 ],atipicos:v.filter(x=>x<q1-1.5*iqr||x>q3+1.5*iqr)}});
+const escala=(valores:number[])=>{const lo=Math.min(0,...valores),hi=Math.max(1,...valores);return {lo,hi,amp:hi-lo||1}};
+const bx=escala(amostras.flatMap(a=>a.valores)),by=(v:number)=>207-166*(v-bx.lo)/bx.amp;
+if(tipo==='dispersao')exigir(pontos.length>0&&pontos.every(p=>numero(p.x)&&numero(p.y)),'coordenadas finitas exigidas');
+const sx=escala(pontos.map(p=>p.x)),sy=escala(pontos.map(p=>p.y)),px=(v:number)=>53+342*(v-sx.lo)/sx.amp,py=(v:number)=>207-166*(v-sy.lo)/sy.amp;
+if(tipo==='heatmap')exigir(colunas.length>0&&linhas.length>0&&linhas.every(l=>l.valores.length===colunas.length&&l.valores.every(v=>numero(v)&&v>=0)),'matriz retangular não negativa exigida');
+const calorMax=Math.max(1,...linhas.flatMap(l=>l.valores)),cw=330/Math.max(1,colunas.length),ch=164/Math.max(1,linhas.length);
+const calor=(v:number)=>{const t=v/calorMax;return 'rgb('+[234,239,246].map((c,i)=>Math.round(c+([22,59,109][i]-c)*t)).join(',')+')'};
+if(tipo==='sankey')exigir(fluxos.length>0&&fluxos.every(f=>numero(f.valor)&&f.valor>0),'fluxos positivos e finitos exigidos');
+const origens=[...new Set(fluxos.map(f=>f.origem))],destinos=[...new Set(fluxos.map(f=>f.destino))];
+const somaFluxo=fluxos.reduce((s,f)=>s+f.valor,0);
+const escalaFluxo=(184-12*Math.max(0,origens.length-1,destinos.length-1))/(somaFluxo||1);
+const nos=(nomes:string[],lado:'origem'|'destino')=>{
+  let y=28+(Math.max(origens.length,destinos.length)-nomes.length)*6;
+  return nomes.map((nome,j)=>{const v=fluxos.filter(f=>f[lado]===nome).reduce((s,f)=>s+f.valor,0),h=v*escalaFluxo,n={nome,y,h,v,cor:cores[j%cores.length],offset:0};y+=h+12;return n});
+};
+const esq=nos(origens,'origem'),dir=nos(destinos,'destino');
+const bandas=fluxos.map(f=>{const a=esq.find(n=>n.nome===f.origem)!,b=dir.find(n=>n.nome===f.destino)!,h=f.valor*escalaFluxo,y=a.y+a.offset,z=b.y+b.offset;a.offset+=h;b.offset+=h;return {...f,cor:a.cor,d:'M104 '+y+' C185 '+y+' 235 '+z+' 316 '+z+' L316 '+(z+h)+' C235 '+(z+h)+' 185 '+(y+h)+' 104 '+(y+h)+'Z'}});
+if(tipo==='cascata')exigir(itens.length>=2&&itens.every(i=>numero(i.valor)),'valor inicial e variações finitas exigidos');
+let saldo=0;
+const etapas=itens.map((i,j)=>{const de=j===0?0:saldo;saldo=de+i.valor;return {...i,de,ate:saldo,total:j===0}});
+etapas.push({rotulo:'Final',valor:saldo,de:0,ate:saldo,total:true});
+const wEsc=escala(etapas.flatMap(e=>[e.de,e.ate])),wy=(v:number)=>207-166*(v-wEsc.lo)/wEsc.amp,ww=340/etapas.length;
+const ticks=Array.from({length:5},(_,i)=>i/4);
+let cabecalhos=['Categoria','Valor'];
+let tabela:(string|number)[][]=itens.map(i=>[i.rotulo,valor(i.valor)]);
+if(tipo==='rosca'){cabecalhos=['Categoria','Valor','Participação'];tabela=fatias.map(i=>[i.rotulo,valor(i.valor),fmt(i.proporcao*100)+'%'])}
+if(tipo==='treemap'){cabecalhos=['Grupo','Categoria','Valor'];tabela=itens.map(i=>[i.grupo||'Total',i.rotulo,valor(i.valor)])}
+if(tipo==='histograma'){cabecalhos=['Intervalo','Frequência']}
+if(tipo==='boxplot'){cabecalhos=['Grupo','Q1','Mediana','Q3','Limites dos bigodes','Atípicos'];tabela=caixas.map(a=>[a.rotulo,valor(a.q1),valor(a.q2),valor(a.q3),valor(a.min)+' a '+valor(a.max),a.atipicos.map(valor).join(', ')||'—'])}
+if(tipo==='dispersao'){cabecalhos=[eixoX,eixoY];tabela=pontos.map(p=>[fmt(p.x),fmt(p.y)])}
+if(tipo==='heatmap'){cabecalhos=['Dia',...colunas];tabela=linhas.map(l=>[l.rotulo,...l.valores.map(valor)])}
+if(tipo==='sankey'){cabecalhos=['Origem','Destino','Fluxo'];tabela=fluxos.map(f=>[f.origem,f.destino,valor(f.valor)])}
+if(tipo==='cascata'){cabecalhos=['Etapa','Valor','Saldo'];tabela=etapas.map(e=>[e.rotulo,valor(e.valor),valor(e.ate)])}
+---
+<figure class="repertorio">
+  <figcaption>{titulo}</figcaption>
+  <svg viewBox="0 0 420 250" role="img" aria-label={titulo+'; valores na tabela abaixo'}>
+    {tipo==='rosca' && <g>
+      <circle cx="108" cy="120" r="73" fill="none" stroke="#e5ebf4" stroke-width="34"/>
+      {fatias.filter(i=>i.valor>0).map(i=><circle cx="108" cy="120" r="73" fill="none" stroke={i.cor} stroke-width="34" stroke-dasharray={i.proporcao*2*Math.PI*73+' '+2*Math.PI*73} stroke-dashoffset={-i.inicio*2*Math.PI*73} transform="rotate(-90 108 120)"><title>{i.rotulo}: {fmt(i.proporcao*100)}%</title></circle>)}
+      <text x="108" y="120" text-anchor="middle" class="numero" font-size="25">{fmt(total)}{unidade}</text><text x="108" y="139" text-anchor="middle">Total</text>
+      {fatias.map((i,j)=><g transform={'translate(216 '+(62+j*36)+')'}><rect width="11" height="11" rx="2" fill={i.cor}/><text x="19" y="10">{i.rotulo}</text><text x="184" y="10" text-anchor="end" class="numero">{fmt(i.proporcao*100)}%</text></g>)}
+    </g>}
+    {tipo==='treemap' && <g>
+      {retangulos.map(r=><g><rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.cor} stroke="white" stroke-width="2"><title>{r.grupo} / {r.rotulo}: {valor(r.valor)}</title></rect>{r.w>68&&r.h>29&&<text x={r.x+8} y={r.y+18} style={'fill:'+(r.cor==='#E6A15D'||r.cor==='#9AB4D5'?'#0f2747':'#fff')}>{r.rotulo} · {fmt(r.valor)}</text>}</g>)}
+      <text x="14" y="232">Área proporcional ao valor · grupos nas colunas</text>
+    </g>}
+    {tipo==='histograma' && <g>
+      {ticks.map(t=><g><line x1="48" x2="400" y1={207-166*t} y2={207-166*t} class="grade"/><text x="40" y={211-166*t} text-anchor="end">{fmt(max*t)}</text></g>)}
+      {itens.map((i,j)=><g><rect x={48+j*352/itens.length} y={207-166*i.valor/max} width={352/itens.length-1} height={166*i.valor/max} fill={i.valor===max?'#E6A15D':'#163B6D'}><title>{i.rotulo}: {i.valor}</title></rect><text x={48+(j+.5)*352/itens.length} y="224" text-anchor="middle" font-size="10">{i.rotulo}</text></g>)}
+      <text x="48" y="22">Frequência</text><text x="400" y="242" text-anchor="end">{eixoX}</text>
+    </g>}
+    {tipo==='boxplot' && <g>
+      {ticks.map(t=><g><line x1="48" x2="400" y1={207-166*t} y2={207-166*t} class="grade"/><text x="40" y={211-166*t} text-anchor="end">{fmt(bx.lo+bx.amp*t)}</text></g>)}
+      {caixas.map((a,j)=>{const x=48+(j+.5)*352/caixas.length;return <g><line x1={x} x2={x} y1={by(a.min)} y2={by(a.max)} stroke="#163B6D" stroke-width="1.5"/><path d={'M'+(x-12)+' '+by(a.min)+'h24 M'+(x-12)+' '+by(a.max)+'h24'} stroke="#163B6D"/><rect x={x-24} y={by(a.q3)} width="48" height={by(a.q1)-by(a.q3)} fill={j%2?'#E6A15D':'#9AB4D5'} stroke="#163B6D"/><line x1={x-24} x2={x+24} y1={by(a.q2)} y2={by(a.q2)} stroke="#0F2747" stroke-width="2"/>{a.atipicos.map(v=><circle cx={x} cy={by(v)} r="3.5" fill="#163B6D"><title>{a.rotulo}: {valor(v)}</title></circle>)}<text x={x} y="226" text-anchor="middle">{a.rotulo}</text></g>})}
+      <text x="48" y="22">{eixoY}</text>
+    </g>}
+    {tipo==='dispersao' && <g>
+      {ticks.map(t=><g><line x1="53" x2="395" y1={207-166*t} y2={207-166*t} class="grade"/><text x="45" y={211-166*t} text-anchor="end">{fmt(sy.lo+sy.amp*t)}</text><text x={53+342*t} y="224" text-anchor="middle">{fmt(sx.lo+sx.amp*t)}</text></g>)}
+      <path d="M53 41V207H395" fill="none" stroke="#58677C"/>
+      {pontos.map(p=><circle cx={px(p.x)} cy={py(p.y)} r="4.3" fill="#163B6D" opacity=".8"><title>{eixoX}: {fmt(p.x)}; {eixoY}: {fmt(p.y)}</title></circle>)}
+      <text x="53" y="22">{eixoY}</text><text x="395" y="242" text-anchor="end">{eixoX}</text>
+    </g>}
+    {tipo==='heatmap' && <g>
+      {colunas.map((c,j)=><text x={68+(j+.5)*cw} y="25" text-anchor="middle">{c}</text>)}
+      {linhas.map((l,i)=><g><text x="58" y={38+(i+.5)*ch+4} text-anchor="end">{l.rotulo}</text>{l.valores.map((v,j)=><g><rect x={68+j*cw} y={38+i*ch} width={cw-3} height={ch-3} rx="2" fill={calor(v)}><title>{l.rotulo} / {colunas[j]}: {valor(v)}</title></rect><text x={68+(j+.5)*cw-1.5} y={38+(i+.5)*ch+3} text-anchor="middle" style={'fill:'+(v/calorMax>.57?'white':'#0F2747')}>{fmt(v)}</text></g>)}</g>)}
+      {[0,.25,.5,.75,1].map((t,j)=><rect x={68+j*26} y="220" width="26" height="10" fill={calor(t*calorMax)}/>)}
+      <text x="68" y="242">0</text><text x="198" y="242" text-anchor="end">{valor(calorMax)}</text>
+    </g>}
+    {tipo==='sankey' && <g>
+      {bandas.map(b=><path d={b.d} fill={b.cor} opacity=".39"><title>{b.origem} → {b.destino}: {valor(b.valor)}</title></path>)}
+      {esq.map(n=><g><rect x="94" y={n.y} width="10" height={n.h} fill={n.cor}/><text x="87" y={n.y+n.h/2-2} text-anchor="end">{n.nome}</text><text x="87" y={n.y+n.h/2+12} text-anchor="end" class="numero">{valor(n.v)}</text></g>)}
+      {dir.map(n=><g><rect x="316" y={n.y} width="10" height={n.h} fill="#163B6D"/><text x="333" y={n.y+n.h/2-2}>{n.nome}</text><text x="333" y={n.y+n.h/2+12} class="numero">{valor(n.v)}</text></g>)}
+      <text x="94" y="15" text-anchor="end">Origem</text><text x="326" y="15">Destino</text><text x="210" y="239" text-anchor="middle">Fluxo total: {valor(somaFluxo)}</text>
+    </g>}
+    {tipo==='cascata' && <g>
+      {ticks.map(t=><g><line x1="48" x2="400" y1={207-166*t} y2={207-166*t} class="grade"/><text x="40" y={211-166*t} text-anchor="end">{fmt(wEsc.lo+wEsc.amp*t)}</text></g>)}
+      <line x1="48" x2="400" y1={wy(0)} y2={wy(0)} stroke="#58677C"/>
+      {etapas.map((e,j)=>{const x=53+j*ww,w=ww*.66,y=Math.min(wy(e.de),wy(e.ate)),h=Math.abs(wy(e.de)-wy(e.ate));return <g>{j<etapas.length-1&&<line x1={x+w} x2={x+ww} y1={wy(e.ate)} y2={wy(e.ate)} stroke="#58677C" stroke-dasharray="3 3"/>}<rect x={x} y={y} width={w} height={h} rx="2" fill={e.total?'#163B6D':e.valor>=0?'#2F6FED':'#E6A15D'}><title>{e.rotulo}: {valor(e.valor)}; saldo {valor(e.ate)}</title></rect><text x={x+w/2} y={Math.max(15,y-6)} text-anchor="middle" class="numero">{!e.total&&e.valor>0?'+':''}{fmt(e.valor)}</text><text x={x+w/2} y="226" text-anchor="middle">{e.rotulo}</text></g>})}
+    </g>}
+  </svg>
+  {tipo==='boxplot'&&<p class="legenda">Quartis, mediana, bigodes de Tukey (1,5 × IQR) e pontos atípicos.</p>}
+  {tipo==='cascata'&&<p class="legenda">Azul: total e aumentos · âmbar: reduções.</p>}
+  <details><summary>Consultar valores</summary><div class="rolagem" tabindex="0" role="region" aria-label={'Tabela: '+titulo}><table><thead><tr>{cabecalhos.map(c=><th scope="col">{c}</th>)}</tr></thead><tbody>{tabela.map(l=><tr>{l.map((v,j)=>j===0?<th scope="row">{v}</th>:<td>{v}</td>)}</tr>)}</tbody></table></div></details>
+  <small>{fonte}</small>
+</figure>
+<style>
+.repertorio{border:1px solid var(--line);background:white;padding:20px;margin:24px 0;border-radius:4px;min-width:0}
+figcaption{font-size:19px;font-weight:700;margin-bottom:14px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,sans-serif;font-size:11px;fill:#58677c}
+svg text.numero{fill:#0f2747;font-weight:700}
+svg text[font-size="25"]{font-size:25px}
+svg text[font-size="10"]{font-size:10px}
+.grade{stroke:#d6dce4;stroke-dasharray:3 4}
+.legenda,small{display:block;color:var(--muted);font-size:12px;margin:12px 0 0}
+details{margin-top:14px;font-size:13px}summary{cursor:pointer;color:var(--blue);font-weight:650}
+.rolagem{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:7px;border-bottom:1px solid var(--line);white-space:nowrap}td{text-align:right}
+@media(max-width:760px){.repertorio{padding:14px}}
+</style>
