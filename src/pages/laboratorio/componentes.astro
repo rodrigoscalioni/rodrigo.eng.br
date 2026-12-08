@@ -6,34 +6,145 @@ import Nota from '../../components/visual/Nota.astro';
 import Fontes from '../../components/visual/Fontes.astro';
 import GraficoBarras from '../../components/visual/GraficoBarras.astro';
 import GraficoLinha from '../../components/visual/GraficoLinha.astro';
+import GraficoRepertorio from '../../components/visual/GraficoRepertorio.astro';
+import TabelaAnalitica from '../../components/visual/TabelaAnalitica.astro';
 import PiramideEtaria from '../../components/PiramideEtaria.astro';
-const categorias = [{rotulo:'Categoria A',valor:84},{rotulo:'Categoria B',valor:62},{rotulo:'Categoria C',valor:39},{rotulo:'Categoria D',valor:18}];
-const pontos = [{rotulo:'2020',valor:25},{rotulo:'2021',valor:33},{rotulo:'2022',valor:31},{rotulo:'2023',valor:48},{rotulo:'2024',valor:56},{rotulo:'2025',valor:72}];
+
+const secoes=[
+  {id:'indicadores',titulo:'Indicadores',descricao:'Resumo de métricas',qtd:1},
+  {id:'comparacoes',titulo:'Comparações',descricao:'Diferenças e rankings',qtd:2},
+  {id:'evolucao',titulo:'Evolução temporal',descricao:'Mudanças ao longo do tempo',qtd:1},
+  {id:'composicao',titulo:'Composição',descricao:'Partes de um todo',qtd:2},
+  {id:'distribuicao',titulo:'Distribuição',descricao:'Frequências e variabilidade',qtd:2},
+  {id:'relacoes',titulo:'Relações e padrões',descricao:'Associações e concentrações',qtd:2},
+  {id:'fluxos',titulo:'Fluxos e contribuições',descricao:'Trajetórias e decomposições',qtd:2},
+  {id:'interativas',titulo:'Visualizações interativas',descricao:'Exploração de cenários',qtd:1},
+  {id:'notas',titulo:'Notas editoriais',descricao:'Contexto e referências',qtd:0}
+];
+const fonte='Dados simulados · sem fonte externa';
+const categorias=[{rotulo:'Categoria A',valor:84},{rotulo:'Categoria B',valor:62},{rotulo:'Categoria C',valor:39},{rotulo:'Categoria D',valor:18}];
+const pontos=[{rotulo:'2020',valor:25},{rotulo:'2021',valor:33},{rotulo:'2022',valor:31},{rotulo:'2023',valor:48},{rotulo:'2024',valor:56},{rotulo:'2025',valor:72}];
+const composicao=[{rotulo:'Games',valor:42},{rotulo:'Cinema',valor:28},{rotulo:'Música',valor:18},{rotulo:'Outros',valor:12}];
+const hierarquia=[{grupo:'Digital',rotulo:'Games',valor:36},{grupo:'Digital',rotulo:'Streaming',valor:24},{grupo:'Físico',rotulo:'Livros',valor:16},{grupo:'Físico',rotulo:'Cartas',valor:14},{grupo:'Físico',rotulo:'Outros',valor:10}];
+const histograma=[8,17,31,48,35,19,9,4].map((valor,i)=>({rotulo:(i*25)+'–'+((i+1)*25),valor}));
+const amostras=[{rotulo:'Grupo A',valores:[18,22,25,28,30,32,35,39,42,44,78]},{rotulo:'Grupo B',valores:[28,32,36,40,45,48,52,58,60,64,70]},{rotulo:'Grupo C',valores:[8,10,16,18,19,24,28,35,42,45,49]}];
+const dispersao=[[8,18],[12,28],[17,24],[20,39],[25,35],[29,48],[34,31],[38,52],[42,66],[47,47],[50,60],[55,69],[59,52],[63,76],[68,63],[72,86],[77,72],[82,90],[88,83],[94,96]].map(([x,y])=>({x,y}));
+const horarios=['08h','10h','12h','14h','16h','18h'];
+const calor=[{rotulo:'Seg',valores:[12,22,31,35,29,18]},{rotulo:'Ter',valores:[18,32,46,48,36,24]},{rotulo:'Qua',valores:[22,38,62,65,49,35]},{rotulo:'Qui',valores:[15,28,48,55,42,30]},{rotulo:'Sex',valores:[17,31,40,62,75,58]},{rotulo:'Sáb',valores:[9,19,28,38,54,71]},{rotulo:'Dom',valores:[7,15,20,26,37,45]}];
+const fluxos=[{origem:'Canal A',destino:'Compra',valor:35},{origem:'Canal A',destino:'Cadastro',valor:20},{origem:'Canal A',destino:'Saída',valor:15},{origem:'Canal B',destino:'Compra',valor:10},{origem:'Canal B',destino:'Cadastro',valor:5},{origem:'Canal B',destino:'Saída',valor:15}];
+const cascata=[{rotulo:'Inicial',valor:100},{rotulo:'Receita',valor:45},{rotulo:'Custos',valor:-30},{rotulo:'Ajustes',valor:-15}];
+const ranking=[{rotulo:'Categoria A',volume:8400,variacao:12.4},{rotulo:'Categoria B',volume:6200,variacao:-3.2},{rotulo:'Categoria C',volume:3900,variacao:8.1},{rotulo:'Categoria D',volume:1800,variacao:-1.5}];
 ---
 <BaseLayout prefix="../../" title="Laboratório de componentes" demo={true}>
-  <main class="article">
+  <main class="article laboratorio" id="topo">
     <a class="arrow" href="../../">← Voltar ao início</a>
     <div class="mono kicker" style="margin-top:28px">Laboratório / Design system</div>
     <h1>Componentes de dados.</h1>
     <p class="lead">Uma coleção de elementos reutilizáveis para construir narrativas e publicações com uma identidade consistente.</p>
     <Nota titulo="Ambiente demonstrativo" tipo="atencao">Todos os números desta página são fictícios e servem apenas para validar a apresentação dos componentes.</Nota>
-    <h2>Indicadores</h2>
-    <PainelIndicadores>
-      <Indicador titulo="Registros processados" valor="12.480" detalhe="Quantidade ilustrativa"/>
-      <Indicador titulo="Cobertura" valor="98,4%" detalhe="Percentual ilustrativo"/>
-      <Indicador titulo="Períodos" valor="6" detalhe="2020–2025"/>
-    </PainelIndicadores>
-    <h2>Comparações</h2>
-    <GraficoBarras titulo="Distribuição por categoria" itens={categorias} unidade="%" fonte="Dados simulados · sem fonte externa"/>
-    <h2>Evolução temporal</h2>
-    <GraficoLinha titulo="Evolução de um indicador" pontos={pontos} fonte="Dados simulados · sem fonte externa"/>
-    <h2>Visualizações interativas</h2>
-    <div class="chartbox">
-      <h3>Pirâmide etária</h3>
-      <PiramideEtaria />
-    </div>
-    <h2>Notas editoriais</h2>
-    <Nota titulo="Como interpretar">As visualizações devem apresentar unidade, período de referência, origem e limitações sempre que aplicável.</Nota>
-    <Fontes fontes={[{nome:'IBGE — SIDRA',url:'https://sidra.ibge.gov.br/',detalhe:'Exemplo de referência; não utilizado nos dados fictícios.'}]}/>
+
+    <nav id="indice" class="indice" aria-label="Categorias de visualização">
+      <div class="indice-titulo"><div><div class="mono kicker">Explore a biblioteca</div><h2>Repertório visual</h2></div><span>13 exemplos</span></div>
+      <div class="indice-grid">
+        {secoes.map((s,i)=><a href={'#'+s.id}><span class="indice-num">{String(i+1).padStart(2,'0')}</span><span><strong>{s.titulo}</strong><small>{s.descricao}</small></span><span class="indice-seta" aria-hidden="true">↘</span></a>)}
+      </div>
+    </nav>
+
+    <section class="grupo" id="indicadores">
+      <div class="grupo-topo"><span class="mono">01 / Resumo</span><a href="#indice">↑ Índice</a></div>
+      <h2>Indicadores</h2>
+      <PainelIndicadores>
+        <Indicador titulo="Registros processados" valor="12.480" detalhe="Quantidade ilustrativa"/>
+        <Indicador titulo="Cobertura" valor="98,4%" detalhe="Percentual ilustrativo"/>
+        <Indicador titulo="Períodos" valor="6" detalhe="2020–2025"/>
+      </PainelIndicadores>
+    </section>
+
+    <section class="grupo" id="comparacoes">
+      <div class="grupo-topo"><span class="mono">02 / Comparar</span><a href="#indice">↑ Índice</a></div>
+      <h2>Comparações</h2>
+      <div class="dupla">
+        <GraficoBarras titulo="Distribuição por categoria" itens={categorias} unidade="%" fonte={fonte}/>
+        <TabelaAnalitica titulo="Ranking por categoria" itens={ranking} fonte={fonte}/>
+      </div>
+    </section>
+
+    <section class="grupo" id="evolucao">
+      <div class="grupo-topo"><span class="mono">03 / Evoluir</span><a href="#indice">↑ Índice</a></div>
+      <h2>Evolução temporal</h2>
+      <GraficoLinha titulo="Evolução de um indicador" pontos={pontos} fonte={fonte}/>
+    </section>
+
+    <section class="grupo" id="composicao">
+      <div class="grupo-topo"><span class="mono">04 / Compor</span><a href="#indice">↑ Índice</a></div>
+      <h2>Composição</h2>
+      <div class="dupla">
+        <GraficoRepertorio tipo="rosca" titulo="Participação por segmento · Rosca" itens={composicao} unidade="%" fonte={fonte}/>
+        <GraficoRepertorio tipo="treemap" titulo="Participação por produto · Treemap" itens={hierarquia} unidade="%" fonte={fonte}/>
+      </div>
+    </section>
+
+    <section class="grupo" id="distribuicao">
+      <div class="grupo-topo"><span class="mono">05 / Distribuir</span><a href="#indice">↑ Índice</a></div>
+      <h2>Distribuição</h2>
+      <div class="dupla">
+        <GraficoRepertorio tipo="histograma" titulo="Distribuição de preços · Histograma" itens={histograma} eixoX="Preço (R$)" fonte={fonte}/>
+        <GraficoRepertorio tipo="boxplot" titulo="Dispersão por grupo · Boxplot" amostras={amostras} eixoY="Valor (R$)" fonte={fonte}/>
+      </div>
+    </section>
+
+    <section class="grupo" id="relacoes">
+      <div class="grupo-topo"><span class="mono">06 / Relacionar</span><a href="#indice">↑ Índice</a></div>
+      <h2>Relações e padrões</h2>
+      <div class="dupla">
+        <GraficoRepertorio tipo="dispersao" titulo="Investimento e retorno · Dispersão" pontos={dispersao} eixoX="Investimento (R$ mil)" eixoY="Retorno (R$ mil)" fonte={fonte}/>
+        <GraficoRepertorio tipo="heatmap" titulo="Atividade por dia e horário · Heatmap" colunas={horarios} linhas={calor} fonte={fonte}/>
+      </div>
+    </section>
+
+    <section class="grupo" id="fluxos">
+      <div class="grupo-topo"><span class="mono">07 / Conectar</span><a href="#indice">↑ Índice</a></div>
+      <h2>Fluxos e contribuições</h2>
+      <div class="dupla">
+        <GraficoRepertorio tipo="sankey" titulo="Origem e destino · Sankey" fluxos={fluxos} unidade="%" fonte={fonte}/>
+        <GraficoRepertorio tipo="cascata" titulo="Variação do saldo · Cascata" itens={cascata} fonte={fonte}/>
+      </div>
+    </section>
+
+    <section class="grupo" id="interativas">
+      <div class="grupo-topo"><span class="mono">08 / Explorar</span><a href="#indice">↑ Índice</a></div>
+      <h2>Visualizações interativas</h2>
+      <div class="chartbox"><h3>Pirâmide etária</h3><PiramideEtaria /></div>
+    </section>
+
+    <section class="grupo" id="notas">
+      <div class="grupo-topo"><span class="mono">09 / Documentar</span><a href="#indice">↑ Índice</a></div>
+      <h2>Notas editoriais</h2>
+      <Nota titulo="Como interpretar">As visualizações devem apresentar unidade, período de referência, origem e limitações sempre que aplicável.</Nota>
+      <Fontes fontes={[{nome:'IBGE — SIDRA',url:'https://sidra.ibge.gov.br/',detalhe:'Exemplo de referência; não utilizado nos dados fictícios.'}]}/>
+    </section>
+    <a class="arrow" href="#indice">↑ Voltar ao índice de componentes</a>
   </main>
 </BaseLayout>
+<style>
+.laboratorio{max-width:1120px}
+.indice{margin:34px 0 44px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:4px;scroll-margin-top:16px}
+.indice-titulo{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.indice-titulo h2{margin:5px 0 0;font-size:27px}
+.indice-titulo>span{font-size:12px;color:var(--muted)}
+.indice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.indice-grid a{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:9px;padding:12px 8px;border-bottom:1px solid var(--line);min-width:0}
+.indice-grid a:hover{background:#edf2f8;color:var(--accent)}
+.indice-num{font-family:ui-monospace,monospace;font-size:11px;color:var(--blue);padding-top:3px}
+.indice-grid strong{display:block;font-size:13px;line-height:1.4}
+.indice-grid small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
+.indice-seta{color:var(--blue)}
+.grupo{padding:26px 0 32px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.grupo-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--blue)}
+.grupo-topo a{font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.grupo h2{margin:6px 0 18px}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.dupla :global(figure){margin:0;min-width:0}
+@media(max-width:860px){.dupla{grid-template-columns:1fr}.indice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.indice{padding:14px}.indice-grid{grid-template-columns:1fr;gap:0}.indice-grid small{font-size:12px}.grupo{padding:22px 0}.indice-titulo h2{font-size:24px}}
+</style>
