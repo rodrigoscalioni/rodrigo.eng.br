@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Indicador from '../../components/visual/Indicador.astro';
 import PainelIndicadores from '../../components/visual/PainelIndicadores.astro';
 import Nota from '../../components/visual/Nota.astro';
-import Fontes from '../../components/visual/Fontes.astro';
 import GraficoBarras from '../../components/visual/GraficoBarras.astro';
 import GraficoLinha from '../../components/visual/GraficoLinha.astro';
 import GraficoRepertorio from '../../components/visual/GraficoRepertorio.astro';
@@ -18,8 +17,7 @@ const secoes=[
   {id:'distribuicao',titulo:'Distribuição',descricao:'Frequências e variabilidade',qtd:2},
   {id:'relacoes',titulo:'Relações e padrões',descricao:'Associações e concentrações',qtd:2},
   {id:'fluxos',titulo:'Fluxos e contribuições',descricao:'Trajetórias e decomposições',qtd:2},
-  {id:'interativas',titulo:'Visualizações interativas',descricao:'Exploração de cenários',qtd:1},
-  {id:'notas',titulo:'Notas editoriais',descricao:'Contexto e referências',qtd:0}
+  {id:'interativas',titulo:'Visualizações interativas',descricao:'Exploração de cenários',qtd:1}
 ];
 const fonte='Dados simulados · sem fonte externa';
 const categorias=[{rotulo:'Categoria A',valor:84},{rotulo:'Categoria B',valor:62},{rotulo:'Categoria C',valor:39},{rotulo:'Categoria D',valor:18}];
@@ -117,12 +115,6 @@ const ranking=[{rotulo:'Categoria A',volume:8400,variacao:12.4},{rotulo:'Categor
       <div class="chartbox"><h3>Pirâmide etária</h3><PiramideEtaria /></div>
     </section>
 
-    <section class="grupo" id="notas">
-      <div class="grupo-topo"><span class="mono">09 / Documentar</span><a href="#indice">↑ Índice</a></div>
-      <h2>Notas editoriais</h2>
-      <Nota titulo="Como interpretar">As visualizações devem apresentar unidade, período de referência, origem e limitações sempre que aplicável.</Nota>
-      <Fontes fontes={[{nome:'IBGE — SIDRA',url:'https://sidra.ibge.gov.br/',detalhe:'Exemplo de referência; não utilizado nos dados fictícios.'}]}/>
-    </section>
     <a class="arrow" href="#indice">↑ Voltar ao índice de componentes</a>
   </main>
 </BaseLayout>
@@ -132,7 +124,7 @@ const ranking=[{rotulo:'Categoria A',volume:8400,variacao:12.4},{rotulo:'Categor
 .indice-titulo{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .indice-titulo h2{margin:5px 0 0;font-size:27px}
 .indice-titulo>span{font-size:12px;color:var(--muted)}
-.indice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.indice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:15px}
 .indice-grid a{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:9px;padding:12px 8px;border-bottom:1px solid var(--line);min-width:0}
 .indice-grid a:hover{background:#edf2f8;color:var(--accent)}
 .indice-num{font-family:ui-monospace,monospace;font-size:11px;color:var(--blue);padding-top:3px}
