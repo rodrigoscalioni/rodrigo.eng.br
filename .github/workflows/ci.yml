@@ -22,6 +22,8 @@ jobs:
         run: python3 scripts/verificar-snapshot-pokemon.py
       - name: Verificar rota e dados estáticos
         run: test -f dist/analises/pokemon-desigualdade/index.html && test -f dist/dados/pokemon-desigualdade/temporal.json
+      - name: Verificar rota Magic
+        run: test -f dist/analises/magic-cores-campeas/index.html
       - name: Inventariar vulnerabilidades de dependências
         run: npm audit --json > npm-audit.json || true
       - name: Registrar inventário de dependências
