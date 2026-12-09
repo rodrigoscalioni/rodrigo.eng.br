@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import dados from '../../data/magic/campeoes.json';
+const cores = [
+  { id: 'U', nome: 'Azul', cor: '#3685c5' },
+  { id: 'R', nome: 'Vermelho', cor: '#cf5146' },
+  { id: 'B', nome: 'Preto', cor: '#68616e' },
+  { id: 'W', nome: 'Branco', cor: '#a99865' },
+  { id: 'G', nome: 'Verde', cor: '#39885a' },
+];
+const total = dados.length;
+const ranking = cores.map(c => ({ ...c, n: dados.filter(d => d.cores.includes(c.id)).length }));
+const creditos = cores.map(c => ({ ...c, n: dados.reduce((s,d) => s + (d.cores.includes(c.id) ? 1/d.cores.length : 0),0) })).sort((a,b) => b.n-a.n);
+const combinacoes = Object.entries(dados.reduce((a,d) => ({...a,[d.cores]:(a[d.cores]||0)+1}),{})).sort((a,b) => b[1]-a[1]);
+const nomes = { W:'Branco',U:'Azul',B:'Preto',R:'Vermelho',G:'Verde' };
+const descricao = 'Quinze finais de Pro Tours e Mundiais revelam como as cinco cores de Magic dividem os títulos entre 2023 e 2026.';
+---
+<BaseLayout prefix="../../" title="As cores da vitória em Magic" description={descricao}>
+<main class="mtg">
+  <div class="wrap"><a href="../../#explorar" class="arrow">← Voltar às análises</a></div>
+  <header class="wrap hero">
+    <p class="eyebrow">POP · INVESTIGAÇÃO  ·  08 DE DEZEMBRO DE 2026</p>
+    <h1>As cores da vitória<br/>em Magic.</h1>
+    <p class="lead">O azul aparece em mais decks campeões. O vermelho, porém, leva uma pequena vantagem quando dividimos cada troféu entre as cores que o conquistaram.</p>
+    <div class="mana" aria-label="As cinco cores de Magic">{cores.map(c => <span title={c.nome} style={`--ink:${c.cor}`}>{c.id}</span>)}</div>
+    <div class="kpis"><div><strong>{total}</strong><span>finais construídas</span></div><div><strong>4</strong><span>anos de competição</span></div><div><strong>14/15</strong><span>campeões multicoloridos</span></div></div>
+  </header>
+  <section class="wrap section">
+    <p class="eyebrow">01 / O PÓDIO</p><h2>Uma cor pode ganhar sem ganhar sozinha.</h2>
+    <p>Magic: The Gathering permite combinar cinco cores em um mesmo baralho. Por isso, contar apenas os títulos de decks monocromáticos esconderia quase toda a história. Classificamos as cores estratégicas dos arquétipos campeões dos Pro Tours e Mundiais com finais construídas de 2023 a 2026.</p>
+    <div class="chartbox">
+      <div class="filters"><label>Ano <select id="mtg-year"><option value="">Todos</option>{[2023,2024,2025,2026].map(a => <option value={a}>{a}</option>)}</select></label><label>Formato <select id="mtg-format"><option value="">Todos</option>{['Standard','Modern','Pioneer'].map(f => <option>{f}</option>)}</select></label><label>Medida <select id="mtg-mode"><option value="presenca">Presença nos campeões</option><option value="credito">Crédito dividido</option></select></label></div>
+      <p class="small" id="mtg-summary" aria-live="polite">15 torneios · cada cor recebe uma presença por título.</p>
+      <div id="mtg-bars">{ranking.map(c => <div class="bar-row" data-color={c.id}><div class="bar-label"><strong>{c.nome}</strong><span class="bar-value">{c.n} de {total} · {(100*c.n/total).toFixed(1).replace('.',',')}%</span></div><div class="track"><div class="bar" style={`--ink:${c.cor};width:${100*c.n/total}%`}></div></div></div>)}</div>
+      <p class="small">Presença: uma contagem para cada cor do deck. Crédito dividido: um título repartido igualmente entre suas cores. As duas medidas usam o mesmo universo.</p>
+    </div>
+    <p>O azul aparece em 10 das 15 finais vencedoras (66,7%). Preto e vermelho empatam com oito cada. A presença não mede a probabilidade de ganhar: não temos, nesta análise, o número de competidores que escolheram cada cor.</p>
+  </section>
+  <section class="wrap section">
+    <p class="eyebrow">02 / DIVIDINDO O TROFÉU</p><h2>O vermelho ultrapassa o azul por uma margem mínima.</h2>
+    <p>Um deck de duas cores entrega meio título para cada uma; um de cinco, um quinto. Nesse cenário, a vitória monocromática de Ken Yukuhiro em 2025 beneficia o vermelho. A diferença entre vermelho e azul é de apenas 0,08 título equivalente — insuficiente para sustentar uma hierarquia robusta.</p>
+    <div class="chartbox">{creditos.map(c => <div class="bar-row"><div class="bar-label"><strong>{c.nome}</strong><span>{c.n.toFixed(2).replace('.',',')} · {(100*c.n/total).toFixed(1).replace('.',',')}%</span></div><div class="track"><div class="bar" style={`--ink:${c.cor};width:${100*c.n/total}%`}></div></div></div>)}<p class="small">Créditos somam 15 antes do arredondamento. A divisão é uma convenção contábil, não uma medida causal de contribuição.</p></div>
+    <p>Há ainda uma diferença entre vencer um campeonato e dominar um metagame. No Pro Tour Edge of Eternities, Tameshi Belcher venceu o evento, mas o arquétipo teve 45,9% de vitórias nas rodadas suíças segundo a <a href="https://magic.gg/news/metagame-mentor-modern-winners-and-lessons-from-pro-tour-edge-of-eternities">cobertura oficial</a>. Um campeão não representa automaticamente todos os jogadores que usaram a mesma estratégia.</p>
+  </section>
+  <section class="wrap section">
+    <p class="eyebrow">03 / ALIANÇAS</p><h2>O poder está nas combinações.</h2>
+    <p>Izzet e Rakdos empatam como as combinações exatas mais recorrentes, com três títulos cada. Rakdos conquistou três dos primeiros cinco eventos do recorte; Izzet voltou ao topo nos Mundiais de 2025 e 2026. Apenas um dos 15 campeões foi classificado como monocromático.</p>
+    <div class="chartbox combos">{combinacoes.map(([key,n]) => <div class="combo"><span class="dots" aria-label={[...key].map(c=>nomes[c]).join(', ')}>{[...key].map(c => <i style={`--ink:${cores.find(x=>x.id===c).cor}`} title={nomes[c]}>{c}</i>)}</span><span>{key==='UR'?'Izzet':key==='BR'?'Rakdos':key==='UB'?'Dimir':key==='WUB'?'Esper':key==='WUG'?'Bant':key==='WU'?'Azorius':key==='WG'?'Selesnya':key==='R'?'Mono-Red':'Domain'}</span><strong>{n}</strong></div>)}</div>
+  </section>
+  <section class="wrap section">
+    <p class="eyebrow">04 / A BASE DA INVESTIGAÇÃO</p><h2>Cada troféu, uma história.</h2>
+    <p>Use os filtros do primeiro gráfico para explorar os eventos por formato e ano. As linhas abaixo acompanham a seleção. Cada resultado remete à fonte original.</p>
+    <div class="table-scroll"><table><thead><tr><th>Ano / evento</th><th>Formato</th><th>Campeão</th><th>Arquétipo</th><th>Cores</th></tr></thead><tbody id="mtg-events">{dados.map(d => <tr data-year={d.ano} data-format={d.formato} data-colors={d.cores}><td><a href={d.fonte}>{d.ano} · {d.evento}</a></td><td>{d.formato}</td><td>{d.campeao}</td><td>{d.arquetipo}</td><td><span class="dots" aria-label={[...d.cores].map(c=>nomes[c]).join(', ')}>{[...d.cores].map(c => <i style={`--ink:${cores.find(x=>x.id===c).cor}`} title={nomes[c]}>{c}</i>)}</span></td></tr>)}</tbody></table></div>
+    <p class="small">W = branco · U = azul · B = preto · R = vermelho · G = verde.</p>
+  </section>
+  <section class="wrap section">
+    <p class="eyebrow">05 / O QUE OS DADOS DIZEM</p><h2>Não existe uma cor vencedora fora de contexto.</h2>
+    <p>O azul é a cor mais recorrente no pódio deste período; o vermelho e o preto têm presença igual, e o vermelho lidera por pequena margem na divisão de crédito. A maioria dos campeões combinou cores. Os números descrevem um recorte do circuito profissional, não uma recomendação universal para montar baralhos.</p>
+    <details open><summary>Metodologia, fontes e limitações</summary>
+      <p><strong>Universo:</strong> os 12 Pro Tours e quatro Mundiais de 2023–2026, após o retorno do Pro Tour, com corte em 8 de dezembro de 2026. Excluímos o <a href="https://magic.gg/events/pro-tour-magic-the-gathering-marvel-super-heroes">Pro Tour Marvel Super Heroes</a> de julho de 2026, pois seu Top 8 foi decidido em Draft, embora o campeão Yuuki Ichikawa tenha usado Simic Neoform na etapa Modern. Restam 15 eventos. Não incluímos Arena Championships, Regionais, Grand Prix ou temporadas anteriores.</p>
+      <p><strong>Classificação:</strong> transcrição manual do arquétipo campeão em fonte oficial; usamos sua paleta estratégica, não a união da identidade de cor de todas as cartas. Izzet Creativity é azul/vermelho apesar dos alvos de combo de outras cores; Domain Ramp de Ikawa foi classificado em cinco cores (incluindo o custo adicional de Archangel of Wrath); Domain Overlords de Nass em quatro, conforme <a href="https://magic.gg/news/pro-tour-aetherdrift-standard-metagame-breakdown">a classificação oficial</a>; Tameshi Belcher foi classificado como azul/branco pela ativação de Tameshi e o acesso a mana branca. Pequenos splashes e sideboards não foram auditados sistematicamente. A classificação pode mudar sob outra regra.</p>
+      <p><strong>Métricas:</strong> presença = número de campeões com a cor dividido pelo número de eventos; crédito = soma de 1/k, sendo k o número de cores do arquétipo campeão. Cada evento tem peso igual, independentemente de tamanho ou premiação. Não estimamos taxa de vitória por cor nem significância estatística. A amostra é pequena, formatos e metagames mudam, e jogadores podem se repetir.</p>
+      <p><strong>Fontes:</strong> <a href="https://magic.gg/events/event-archive">arquivo oficial do circuito</a> e coberturas individuais vinculadas na tabela. Dados factuais compilados manualmente; nenhuma arte ou texto de terceiros reproduzido.</p>
+      <p><strong>Reprodutibilidade:</strong> <a href="https://github.com/rodrigoscalioni/analise-magic-cores-campeas/tree/57d1896ce04f4c9b41f2a389bb06bb5e16cbcf3b">repositório da investigação, base e código</a>. Versão 1.0.0. A plataforma utiliza uma cópia estática da base curada desse commit.</p>
+      <p><strong>Transparência:</strong> investigação, classificação, cálculo, visualizações e redação desenvolvidos com assistência de IA a pedido do autor. As fontes foram consultadas e as agregações verificadas por código; não houve revisão humana independente de todas as classificações antes desta versão.</p>
+    </details>
+  </section>
+</main>
+</BaseLayout>
+<script>
+  const year = document.querySelector<HTMLSelectElement>('#mtg-year');
+  const format = document.querySelector<HTMLSelectElement>('#mtg-format');
+  const mode = document.querySelector<HTMLSelectElement>('#mtg-mode');
+  const events = [...document.querySelectorAll<HTMLTableRowElement>('#mtg-events tr')];
+  const bars = [...document.querySelectorAll<HTMLElement>('#mtg-bars .bar-row')];
+  const summary = document.querySelector('#mtg-summary');
+  const pt = (n:number,d=1) => n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+  function atualizar(){
+    const selected = events.filter(r => (!year?.value || r.dataset.year===year.value) && (!format?.value || r.dataset.format===format.value));
+    events.forEach(r => { r.hidden=!selected.includes(r); });
+    const credit=mode?.value==='credito';
+    const n=selected.length;
+    if(summary) summary.textContent=n===0?'Nenhum evento nesta seleção.':n+' torneio(s) · '+(credit?'um crédito dividido por título.':'cada cor recebe uma presença por título.');
+    bars.forEach(row=>{
+      const c=row.dataset.color || '';
+      const v=selected.reduce((s,r)=>{const k=r.dataset.colors||'';return s+(k.includes(c)?(credit?1/k.length:1):0);},0);
+      const p=n?100*v/n:0;
+      const value=row.querySelector('.bar-value');
+      const bar=row.querySelector<HTMLElement>('.bar');
+      if(value) value.textContent=(credit?pt(v,2):v+' de '+n)+' · '+pt(p)+'%';
+      if(bar) bar.style.width=p+'%';
+      row.dataset.value=String(v);
+    });
+    const parent=document.querySelector('#mtg-bars');
+    [...bars].sort((a,b)=>Number(b.dataset.value)-Number(a.dataset.value)).forEach(r=>parent?.append(r));
+  }
+  [year,format,mode].forEach(el=>el?.addEventListener('change',atualizar));
+  atualizar();
+</script>
+<style>
+.mtg{padding:24px 0 70px;color:#0f2747}.mtg .wrap{max-width:880px;margin:auto;padding-left:24px;padding-right:24px}.hero{padding-top:55px;padding-bottom:42px}.eyebrow{font-size:.76rem;letter-spacing:.15em;font-weight:750;color:#536b83;margin:0 0 15px}.hero h1{font-size:clamp(3.2rem,9vw,6.7rem);letter-spacing:-.07em;line-height:.94;margin:0 0 24px}.lead{font-size:clamp(1.15rem,2.8vw,1.55rem);line-height:1.5;max-width:720px}.mana{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.mana span,.dots i{background:var(--ink);color:white;display:inline-grid;place-items:center;border-radius:50%;font-style:normal;font-weight:800}.mana span{width:54px;height:54px;font-size:1.4rem}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid #d4dce3;padding-top:24px}.kpis strong{font-size:clamp(1.7rem,5vw,3rem);display:block;letter-spacing:-.05em}.kpis span{font-size:.88rem;color:#536b83}.section{padding-top:45px;padding-bottom:25px}.section h2{font-size:clamp(1.8rem,4.5vw,2.9rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 22px}.section p{line-height:1.75;margin:0 0 20px}.chartbox{border:1px solid #d7dfe7;background:#fff;border-radius:18px;padding:clamp(16px,4vw,30px);margin:22px 0;color:#0f2747}.bar-row{margin:0 0 20px}.bar-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;font-size:.93rem;margin-bottom:8px}.track{background:#e8edf1;border-radius:6px;height:24px;overflow:hidden}.bar{height:100%;background:var(--ink);border-radius:6px;transition:width .25s ease}.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.filters label{font-size:.78rem;font-weight:650;display:grid;gap:6px;flex:1 1 120px}.filters select{font:inherit;font-size:.9rem;padding:10px;border:1px solid #b6c2ce;border-radius:8px;background:#fff;color:#0f2747;min-width:0}.small{font-size:.85rem;color:#536b83}.combo{display:grid;grid-template-columns:145px 1fr 30px;align-items:center;gap:10px;border-bottom:1px solid #e2e7ed;padding:11px 0}.combo:last-child{border:0}.dots{display:inline-flex;gap:3px;white-space:nowrap}.dots i{width:24px;height:24px;font-size:.72rem}.table-scroll{overflow:auto;border:1px solid #d7dfe7;border-radius:12px;margin:20px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.86rem;min-width:680px}th,td{padding:12px 10px;border-bottom:1px solid #dce3e9}th{background:#0f2747;color:white}tr[hidden]{display:none}td a,details a,.section p a{color:#235ab8;text-decoration:underline;text-underline-offset:3px}details{border-top:1px solid #cbd5df;padding-top:18px}summary{font-weight:700;cursor:pointer;margin-bottom:20px} @media(max-width:480px){.combo{grid-template-columns:135px 1fr 20px}.mana span{width:44px;height:44px}.kpis{gap:8px}}@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>

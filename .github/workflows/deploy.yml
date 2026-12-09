@@ -36,6 +36,7 @@ jobs:
           test -f dist/index.html
           test -f dist/analises/demografia-demo/index.html
           test -f dist/laboratorio/componentes/index.html
+          test -f dist/analises/magic-cores-campeas/index.html
           test -f dist/favicon.svg
           test -f dist/analises/pokemon-desigualdade/index.html
           test -f dist/dados/pokemon-desigualdade/temporal.json

@@ -7,4 +7,5 @@ export const categorias = [
 // Incluir apenas investigações aprovadas para divulgação no catálogo.
 export const ideias = [
   { tema: 'pop', titulo: 'Todos os Pokémon são iguais, mas alguns são mais iguais que outros.', resumo: 'Uma investigação sobre a desigualdade na representação das 1.025 espécies de Pokémon ao longo da história do TCG.', href: './analises/pokemon-desigualdade/' },
+  { tema: 'pop', titulo: 'As cores da vitória em Magic', resumo: 'Quais cores conquistaram os maiores torneios de Magic: The Gathering entre 2023 e 2026? Uma análise de títulos e combinações de cores.', href: './analises/magic-cores-campeas/' },
 ];

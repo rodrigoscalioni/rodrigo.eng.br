@@ -1,0 +1,137 @@
+[
+  {
+    "ano": 2023,
+    "evento": "Phyrexia",
+    "formato": "Pioneer",
+    "campeao": "Reid Duke",
+    "arquetipo": "Izzet Creativity",
+    "cores": "UR",
+    "fonte": "https://magic.gg/news/metagame-mentor-the-highest-pioneer-win-rates-at-pro-tour-phyrexia"
+  },
+  {
+    "ano": 2023,
+    "evento": "March of the Machine",
+    "formato": "Standard",
+    "campeao": "Nathan Steuer",
+    "arquetipo": "Rakdos Midrange",
+    "cores": "BR",
+    "fonte": "https://magic.gg/news/metagame-mentor-the-highest-standard-win-rates-at-pro-tour-march-of-the"
+  },
+  {
+    "ano": 2023,
+    "evento": "The Lord of the Rings",
+    "formato": "Modern",
+    "campeao": "Jake Beardsley",
+    "arquetipo": "Rakdos Evoke",
+    "cores": "BR",
+    "fonte": "https://magic.gg/news/metagame-mentor-the-best-decks-at-pro-tour-the-lord-of-the-rings"
+  },
+  {
+    "ano": 2023,
+    "evento": "Mundial 29",
+    "formato": "Standard",
+    "campeao": "Jean-Emmanuel Depraz",
+    "arquetipo": "Esper Legends",
+    "cores": "WUB",
+    "fonte": "https://magic.gg/news/magic-world-championship-xxix-finals-match"
+  },
+  {
+    "ano": 2024,
+    "evento": "Murders at Karlov Manor",
+    "formato": "Pioneer",
+    "campeao": "Seth Manfield",
+    "arquetipo": "Rakdos Vampires",
+    "cores": "BR",
+    "fonte": "https://magic.gg/news/metagame-mentor-pioneer-picks-from-pro-tour-murders-at-karlov-manor"
+  },
+  {
+    "ano": 2024,
+    "evento": "Thunder Junction",
+    "formato": "Standard",
+    "campeao": "Yoshihiko Ikawa",
+    "arquetipo": "Domain Ramp",
+    "cores": "WUBRG",
+    "fonte": "https://magic.gg/news/metagame-mentor-standard-wins-and-lessons-from-pro-tour-thunder-junction"
+  },
+  {
+    "ano": 2024,
+    "evento": "Modern Horizons 3",
+    "formato": "Modern",
+    "campeao": "Simon Nielsen",
+    "arquetipo": "Bant Nadu",
+    "cores": "WUG",
+    "fonte": "https://magic.gg/news/metagame-mentor-wins-and-lessons-from-pro-tour-modern-horizons-3"
+  },
+  {
+    "ano": 2024,
+    "evento": "Mundial 30",
+    "formato": "Standard",
+    "campeao": "Javier Dominguez",
+    "arquetipo": "Dimir Demons",
+    "cores": "UB",
+    "fonte": "https://magic.gg/news/metagame-mentor-the-standard-winners-and-lessons-of-world-championship-30"
+  },
+  {
+    "ano": 2025,
+    "evento": "Aetherdrift",
+    "formato": "Standard",
+    "campeao": "Matt Nass",
+    "arquetipo": "Domain Overlords",
+    "cores": "WUBG",
+    "fonte": "https://magic.gg/news/metagame-mentor-the-lessons-and-winners-of-pro-tour-aetherdrift"
+  },
+  {
+    "ano": 2025,
+    "evento": "Final Fantasy",
+    "formato": "Standard",
+    "campeao": "Ken Yukuhiro",
+    "arquetipo": "Mono-Red Aggro",
+    "cores": "R",
+    "fonte": "https://magic.gg/news/metagame-mentor-standard-lessons-from-pro-tour-magic-the-gathering-final-fantasy"
+  },
+  {
+    "ano": 2025,
+    "evento": "Edge of Eternities",
+    "formato": "Modern",
+    "campeao": "Michael DeBenedetto-Plummer",
+    "arquetipo": "Tameshi Belcher",
+    "cores": "WU",
+    "fonte": "https://magic.gg/news/metagame-mentor-modern-winners-and-lessons-from-pro-tour-edge-of-eternities"
+  },
+  {
+    "ano": 2025,
+    "evento": "Mundial 31",
+    "formato": "Standard",
+    "campeao": "Seth Manfield",
+    "arquetipo": "Izzet Lessons",
+    "cores": "UR",
+    "fonte": "https://magic.gg/news/metagame-mentor-standard-win-rates-and-lessons-from-world-championship-31"
+  },
+  {
+    "ano": 2026,
+    "evento": "Lorwyn Eclipsed",
+    "formato": "Standard",
+    "campeao": "Christoffer Larsen",
+    "arquetipo": "Dimir Excruciator",
+    "cores": "UB",
+    "fonte": "https://magic.gg/news/metagame-mentor-standard-win-rates-and-lessons-from-pro-tour-lorwyn-eclipsed"
+  },
+  {
+    "ano": 2026,
+    "evento": "Secrets of Strixhaven",
+    "formato": "Standard",
+    "campeao": "Nathan Steuer",
+    "arquetipo": "Selesnya Landfall",
+    "cores": "WG",
+    "fonte": "https://magic.gg/news/metagame-mentor-standard-win-rates-and-lessons-from-pro-tour-secrets-of-strixhaven"
+  },
+  {
+    "ano": 2026,
+    "evento": "Mundial 32",
+    "formato": "Standard",
+    "campeao": "Stefan Schütz",
+    "arquetipo": "Izzet Mission",
+    "cores": "UR",
+    "fonte": "https://magic.gg/news/metagame-mentor-standard-win-rates-and-lessons-from-magic-world-championship-32"
+  }
+]
