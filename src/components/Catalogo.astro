@@ -21,7 +21,7 @@ const filtros = [{id:'todos',label:'Todos'}, ...categorias];
                 <rect x="-20" y="-35" width="48" height="65" rx="5" transform="rotate(12)" fill="#E6A15D" stroke="#FFFFFF" stroke-width="3"/>
                 <path d="M-4 -14 17 0-4 14Z" fill="#0F2747" transform="rotate(12)"/>
               </g>
-            ) : (
+            ) : categoria.id === 'dados-e-ia' ? (
               <g>
                 <rect x="33" y="67" width="24" height="30" rx="3" fill="#163B6D"/>
                 <rect x="68" y="52" width="24" height="45" rx="3" fill="#163B6D"/>
@@ -31,7 +31,16 @@ const filtros = [{id:'todos',label:'Todos'}, ...categorias];
                 <circle cx="80" cy="37" r="3.5" fill="#0F2747"/>
                 <circle cx="115" cy="20" r="3.5" fill="#0F2747"/>
               </g>
-            )}
+            ) : categoria.id === 'sociedade' ? (
+              <g>
+                <circle cx="47" cy="46" r="11" fill="#163B6D"/>
+                <circle cx="113" cy="46" r="11" fill="#163B6D"/>
+                <path d="M28 91V79a19 19 0 0 1 38 0v12Z" fill="#163B6D"/>
+                <path d="M94 91V79a19 19 0 0 1 38 0v12Z" fill="#163B6D"/>
+                <circle cx="80" cy="35" r="14" fill="#E6A15D" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M55 94V74a25 25 0 0 1 50 0v20Z" fill="#E6A15D" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+              </g>
+            ) : null}
           </svg>
         </div>
         <h3>{categoria.label}</h3>
@@ -44,7 +53,7 @@ const filtros = [{id:'todos',label:'Todos'}, ...categorias];
   </div>
 </section>
 <style>
-  .categorias-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+  .categorias-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}
   .categoria{padding:24px;border:1px solid var(--line);border-radius:4px;background:#fff;min-width:0}
   .categoria[hidden]{display:none}
   .categoria-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -54,6 +63,7 @@ const filtros = [{id:'todos',label:'Todos'}, ...categorias];
   .investigacoes{margin-top:20px}
   .investigacoes article{padding:15px 0;border-top:1px solid var(--line)}
   .investigacoes h4{margin:0 0 7px;font-size:19px}
+  @media(max-width:1000px){.categorias-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:760px){.categorias-grid{grid-template-columns:1fr;gap:16px}}
 </style>
 <script>
