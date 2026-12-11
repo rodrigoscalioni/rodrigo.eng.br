@@ -2,6 +2,7 @@
 export const categorias = [
   { id: 'pop', label: 'Pop', descricao: 'Cultura pop, entretenimento e universos que despertam curiosidade.' },
   { id: 'dados-e-ia', label: 'Dados e IA', descricao: 'Ciência de dados, inteligência artificial e tecnologia.' },
+  { id: 'sociedade', label: 'Sociedade', descricao: 'Mobilidade, demografia e transformações sociais que moldam o cotidiano.' },
 ];
 
 // Incluir apenas investigações aprovadas para divulgação no catálogo.
