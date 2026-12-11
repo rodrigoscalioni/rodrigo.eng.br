@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const titulo = 'O Brasil está a quantas conexões de distância?';
+const descricao = 'A arquitetura invisível dos céus brasileiros: ligações domésticas, continuidade e organização da rede de 2015 a 2025.';
+---
+<BaseLayout prefix="../../" title={titulo} description={descricao} demo={true}>
+<main class="wrap aviacao">
+  <a class="arrow" href="../../#explorar">← Voltar às análises</a>
+  <header class="abertura">
+    <p class="mono kicker">Sociedade · Investigação 04 · Revisão</p>
+    <h1>{titulo}</h1>
+    <p class="lead">{descricao}</p>
+    <p class="credito">Por Rodrigo Scalioni · 2015–2025 · Extração de 10/12/2026</p>
+  </header>
+  <div class="notice">Versão de revisão. Indicadores de escopo próprio, não equivalentes automaticamente aos totais nacionais divulgados.</div>
+  <section>
+    <h2>Mais movimento não significa mais ligações.</h2>
+    <p>Entre 2019 e 2025, a soma dos passageiros pagos nos registros selecionados aumentou de 91,3 para 98,5 milhões. Os pares de aeroportos com operações observadas passaram de 633 para 565. Com mínimo de 52 operações anuais, entretanto, o número passou de 412 para 423.</p>
+    <div class="indicadores">
+      <div><strong>154</strong><span>Códigos observados em 2025</span></div>
+      <div><strong>565</strong><span>Ligações anuais observadas</span></div>
+      <div><strong>423</strong><span>Ligações com 52 ou mais operações</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>Uma constelação, não um mapa.</h2>
+    <p>Cada ponto representa um código de aeroporto e cada linha, uma ligação observada no período. As posições são topológicas, não geográficas. Explore os filtros e as diferentes formas de agrupar os nós.</p>
+    <iframe title="Constelação interativa dos aeroportos" src="../../dados/rede-aerea-brasileira/constelacao.html" loading="eager"></iframe>
+    <p>Em 2025, com mínimo de 52 operações, a partição Louvain de referência apresenta cinco grupos. A estabilidade média entre sementes (ARI de 0,470) recomenda cautela: as comunidades não são divisões territoriais definitivas.</p>
+  </section>
+  <section>
+    <h2>O tempo também faz parte da rede.</h2>
+    <p>Entre as ligações com ao menos 52 operações anuais, 288 de 412 estiveram presentes nos doze meses de 2019 (69,9%), 75 de 388 em 2020 (19,3%) e 348 de 423 em 2025 (82,3%). Presença mensal não garante frequência uniforme.</p>
+    <iframe title="Continuidade histórica e demonstração fictícia" src="../../dados/rede-aerea-brasileira/conexoes.html" loading="eager"></iframe>
+  </section>
+  <section>
+    <h2>O que aprendemos.</h2>
+    <p>Volume, quantidade de ligações e continuidade são dimensões distintas. Em 2025, observamos menos pares de aeroportos do que em 2019 sem restrição de frequência, mas mais ligações acima do limiar de 52 operações e maior continuidade mensal nesse recorte.</p>
+  </section>
+  <section>
+    <h2>Metodologia e limitações</h2>
+    <p>Dados públicos da ANAC: registros domésticos regulares entre 2015 e 2025, com decolagens e passageiros pagos positivos e aeroportos distintos. Agregação mensal direcionada e soma anual dos dois sentidos. Os quatro limiares são cenários de sensibilidade, não garantias de frequência mensal, semanal ou diária.</p>
+    <p>Em 2025, a auditoria encontrou 98.502.124 passageiros pagos e 2.066.107 gratuitos nos registros selecionados. Em registros não regulares com decolagens e passageiros pagos positivos, a soma foi de 2.391.096 passageiros pagos. O total nacional divulgado não é diretamente equivalente; os metadados distinguem etapas básicas e combinadas e não há dimensão explícita de etapa no CSV. Não contamos pessoas únicas nem estimamos oferta futura.</p>
+    <p>Quatro códigos observados em 2025 não constam no cadastro atual; não foram feitas fusões automáticas. As comunidades utilizam NetworkX 3.6.1, Louvain ponderado por passageiros, resolução 1, semente 42, ordem canônica e hash fixo. A demonstração de resiliência utiliza exclusivamente grafos fictícios.</p>
+    <p>A IA apoiou código, tratamento, análise, visualização e redação. O autor definiu o escopo e aprovou o conteúdo da primeira experiência. Revisão editorial final pendente.</p>
+    <h3>Fontes e reprodução</h3>
+    <p><a class="source" href="https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/dados-estatisticos-do-transporte-aereo/">ANAC — Dados Estatísticos do Transporte Aéreo</a> · <a class="source" href="https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos-v2">Cadastro V2</a> · <a class="source" href="https://github.com/rodrigoscalioni/analise-rede-aerea-brasileira/actions/runs/48697256806">Auditoria nº 9</a> · <a class="source" href="https://github.com/rodrigoscalioni/analise-rede-aerea-brasileira">Código e metodologia</a>.</p>
+    <p>Dados de terceiros atribuídos à ANAC; não foi localizada licença específica nos metadados consultados. Nenhuma base bruta é redistribuída.</p>
+  </section>
+</main>
+</BaseLayout>
+<style>
+.aviacao{padding-block:44px 70px}.abertura{max-width:900px;padding-block:32px}.abertura h1{font-size:clamp(42px,6.6vw,80px);line-height:1.02;letter-spacing:-.065em;margin:16px 0}.lead{font-size:21px;color:var(--muted)}.credito{font-size:13px;color:var(--muted)}section{padding-block:26px;border-top:1px solid var(--line)}section h2{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-.045em;margin:8px 0 18px}section p{max-width:850px}.indicadores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.indicadores div{background:white;border:1px solid var(--line);padding:20px;border-radius:4px}.indicadores strong{display:block;font-size:36px;line-height:1.2}.indicadores span{font-size:13px;color:var(--muted)}iframe{width:100%;display:block;border:0;min-height:650px}a.source{text-decoration:underline;color:var(--blue)}@media(max-width:760px){.indicadores{grid-template-columns:1fr}.aviacao{padding-block:24px 40px}}
+</style>
+<script>
+for(const frame of document.querySelectorAll('iframe')){
+  let observer: ResizeObserver | undefined;
+  const ajustar=()=>{const main=frame.contentDocument?.querySelector('main');if(main)frame.style.height=Math.ceil(main.getBoundingClientRect().height+24)+'px'};
+  frame.addEventListener('load',()=>{observer?.disconnect();ajustar();const main=frame.contentDocument?.querySelector('main');if(main){observer=new ResizeObserver(ajustar);observer.observe(main)}});
+  window.addEventListener('resize',ajustar);
+  if(frame.contentDocument?.readyState==='complete')ajustar();
+}
+</script>
