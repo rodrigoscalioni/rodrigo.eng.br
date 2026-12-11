@@ -6,8 +6,9 @@ Cada projeto `analise-<tema>` é independente e deve documentar origem, licença
 
 - **Pop** (`pop`): cultura pop e entretenimento.
 - **Dados e IA** (`dados-e-ia`): ciência de dados, inteligência artificial e tecnologia.
+- **Sociedade** (`sociedade`): mobilidade, demografia, infraestrutura e transformações sociais. A investigação sobre a rede aérea brasileira pertence a esta categoria.
 
-O catálogo é centralizado em `src/data/catalogo.js`. O filtro Todos exibe ambas as categorias. Exemplos fictícios ficam no laboratório, não no catálogo editorial.
+O catálogo é centralizado em `src/data/catalogo.js`. O filtro Todos exibe todas as categorias. Exemplos fictícios ficam no laboratório, não no catálogo editorial.
 
 ## Desenvolvimento assistido por IA
 
