@@ -1,0 +1,45 @@
+name: Validar integração da rede aérea
+on:
+  push:
+    branches: ['revisao/rede-aerea-brasileira']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: |
+          test -f dist/analises/rede-aerea-brasileira/index.html
+          test -f dist/dados/rede-aerea-brasileira/constelacao.html
+          test -f dist/dados/rede-aerea-brasileira/conexoes.html
+      - run: npx playwright install --with-deps chromium
+      - name: Validar integração em navegador
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/astro.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({headless:true});
+          try {
+            for (const width of [390,1280]) {
+              const page = await browser.newPage({viewport:{width,height:900}});
+              const erros = [];
+              page.on('pageerror', e => erros.push(e.message));
+              const response = await page.goto('http://127.0.0.1:4321/analises/rede-aerea-brasileira/',{waitUntil:'networkidle'});
+              if (!response?.ok()) throw Error('Página indisponível');
+              for (const f of page.frames().slice(1)) {
+                await f.locator('select').first().waitFor();
+                await f.locator('select').first().selectOption('2019');
+              }
+              if (page.frames().length !== 3) throw Error('Experiências ausentes');
+              if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)) throw Error('Transbordamento horizontal');
+              if (erros.length) throw Error(erros.join('; '));
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
