@@ -3,16 +3,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const titulo = 'O Brasil está a quantas conexões de distância?';
 const descricao = 'A arquitetura invisível dos céus brasileiros: ligações domésticas, continuidade e organização da rede de 2015 a 2025.';
 ---
-<BaseLayout prefix="../../" title={titulo} description={descricao} demo={true}>
+<BaseLayout prefix="../../" title={titulo} description={descricao}>
 <main class="wrap aviacao">
   <a class="arrow" href="../../#explorar">← Voltar às análises</a>
   <header class="abertura">
-    <p class="mono kicker">Sociedade · Investigação 04 · Revisão</p>
+    <p class="mono kicker">Sociedade · Investigação 04</p>
     <h1>{titulo}</h1>
     <p class="lead">{descricao}</p>
     <p class="credito">Por Rodrigo Scalioni · 2015–2025 · Extração de 10/12/2026</p>
   </header>
-  <div class="notice">Versão de revisão. Indicadores de escopo próprio, não equivalentes automaticamente aos totais nacionais divulgados.</div>
+  <div class="notice">Indicadores de escopo próprio, não equivalentes automaticamente aos totais nacionais divulgados.</div>
   <section>
     <h2>Mais movimento não significa mais ligações.</h2>
     <p>Entre 2019 e 2025, a soma dos passageiros pagos nos registros selecionados aumentou de 91,3 para 98,5 milhões. Os pares de aeroportos com operações observadas passaram de 633 para 565. Com mínimo de 52 operações anuais, entretanto, o número passou de 412 para 423.</p>
@@ -23,6 +23,8 @@ const descricao = 'A arquitetura invisível dos céus brasileiros: ligações do
     </div>
   </section>
   <section>
+    <h2>A quantas conexões de distância?</h2>
+    <p>Considerando todas as ligações observadas em 2025, a distância média entre pares de aeroportos na rede anual não direcionada foi de 2,50 trechos (cerca de 1,50 escalas ou conexões intermediárias em um caminho mínimo teórico). Isso não demonstra a existência de um itinerário disponível em uma data específica.</p>
     <h2>Uma constelação, não um mapa.</h2>
     <p>Cada ponto representa um código de aeroporto e cada linha, uma ligação observada no período. As posições são topológicas, não geográficas. Explore os filtros e as diferentes formas de agrupar os nós.</p>
     <iframe title="Constelação interativa dos aeroportos" src="../../dados/rede-aerea-brasileira/constelacao.html" loading="eager"></iframe>
@@ -42,9 +44,9 @@ const descricao = 'A arquitetura invisível dos céus brasileiros: ligações do
     <p>Dados públicos da ANAC: registros domésticos regulares entre 2015 e 2025, com decolagens e passageiros pagos positivos e aeroportos distintos. Agregação mensal direcionada e soma anual dos dois sentidos. Os quatro limiares são cenários de sensibilidade, não garantias de frequência mensal, semanal ou diária.</p>
     <p>Em 2025, a auditoria encontrou 98.502.124 passageiros pagos e 2.066.107 gratuitos nos registros selecionados. Em registros não regulares com decolagens e passageiros pagos positivos, a soma foi de 2.391.096 passageiros pagos. O total nacional divulgado não é diretamente equivalente; os metadados distinguem etapas básicas e combinadas e não há dimensão explícita de etapa no CSV. Não contamos pessoas únicas nem estimamos oferta futura.</p>
     <p>Quatro códigos observados em 2025 não constam no cadastro atual; não foram feitas fusões automáticas. As comunidades utilizam NetworkX 3.6.1, Louvain ponderado por passageiros, resolução 1, semente 42, ordem canônica e hash fixo. A demonstração de resiliência utiliza exclusivamente grafos fictícios.</p>
-    <p>A IA apoiou código, tratamento, análise, visualização e redação. O autor definiu o escopo e aprovou o conteúdo da primeira experiência. Revisão editorial final pendente.</p>
+    <p>A IA apoiou código, tratamento, análise, visualização e redação. O autor definiu o escopo e aprovou o conteúdo da primeira experiência.</p>
     <h3>Fontes e reprodução</h3>
-    <p><a class="source" href="https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/dados-estatisticos-do-transporte-aereo/">ANAC — Dados Estatísticos do Transporte Aéreo</a> · <a class="source" href="https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos-v2">Cadastro V2</a> · <a class="source" href="https://github.com/rodrigoscalioni/analise-rede-aerea-brasileira/actions/runs/48697256806">Auditoria nº 9</a> · <a class="source" href="https://github.com/rodrigoscalioni/analise-rede-aerea-brasileira">Código e metodologia</a>.</p>
+    <p><a class="source" href="https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/dados-estatisticos-do-transporte-aereo/">ANAC — Dados Estatísticos do Transporte Aéreo</a> · <a class="source" href="https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos-v2">Cadastro V2</a> · <a class="source" href="https://github.com/rodrigoscalioni/analise-rede-aerea-brasileira/actions/runs/48697256806">Auditoria nº 9</a> · <a class="source" href="https://github.com/rodrigoscalioni/analise-rede-aerea-brasileira/actions/runs/48776422914">Geração reproduzível nº 10</a> · <a class="source" href="https://github.com/rodrigoscalioni/analise-rede-aerea-brasileira">Código e metodologia</a>.</p>
     <p>Dados de terceiros atribuídos à ANAC; não foi localizada licença específica nos metadados consultados. Nenhuma base bruta é redistribuída.</p>
   </section>
 </main>
